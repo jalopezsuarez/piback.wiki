@@ -59,7 +59,7 @@ When a user logs in, environment variables are set from various places.  That in
 
 For these reason you can use PiBack application, which block system until a gamepad is detected. Once is detected any gamepad (bluetooth), PiBack goes to background and will monitorize every gamepad keypress to allow you exists from any Emulator with a combination of two keys with a 1 second delay. For example you can use PiBack to exit "FCEUX" emulator with START+SELECT keys pressing it 1 second.
 
-Script that runs on startup. Add the follow to the end of the file `/etc/profile`:
+Script that runs on startup. Add the follow to the end of the file `/home/pi/.profile`:
 ```
 [ -n "${SSH_CONNECTION}" ] || /vemu/piback/piback --ini /vemu/piback/piback.ini
 [ -n "${SSH_CONNECTION}" ] || emulationstation --no-exit > /dev/null 2>&1

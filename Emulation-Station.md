@@ -61,7 +61,8 @@ For these reason you can use PiBack application, which block system until a game
 
 Script that runs on startup. Add the follow to the end of the file `/home/pi/.profile`:
 ```
-[ -n "${SSH_CONNECTION}" ] || /vemu/piback/piback --ini /vemu/piback/piback.ini
+[ -n "${SSH_CONNECTION}" ] || /vemu/piback/piback --scan --ini /vemu/piback/piback.ini
+[ -n "${SSH_CONNECTION}" ] || nohup /vemu/piback/piback --monitor --ini /vemu/piback/piback.ini > /dev/null 2>&1 &
 [ -n "${SSH_CONNECTION}" ] || emulationstation --no-exit > /dev/null 2>&1
 ```
 

@@ -112,7 +112,7 @@ This will persist across reboots, so from now on you can just connect by pressin
 
 Mapping buttons
 
-[[https://raw.githubusercontent.com/jalopezsuarez/vemu/master/ps3.png|alt=octocat]]
+[[https://raw.githubusercontent.com/jalopezsuarez/piback/master/ps3.png|alt=octocat]]
 
 ## NES 8Bitdo FC30 GamePad Bluetooth
 
@@ -238,7 +238,7 @@ Finally exit the Bluetooth configuration tool and restart the Raspberry Pi.
 
 Mapping buttons
 
-[[https://raw.githubusercontent.com/jalopezsuarez/vemu/master/nes.png|alt=octocat]]
+[[https://raw.githubusercontent.com/jalopezsuarez/piback/master/nes.png|alt=octocat]]
 
 ## SNES 8Bitdo GamePad Bluetooth
 
@@ -252,4 +252,4 @@ Mapping buttons
 
 Mapping buttons
 
-[[https://raw.githubusercontent.com/jalopezsuarez/vemu/master/snes.png|alt=octocat]]
+[[https://raw.githubusercontent.com/jalopezsuarez/piback/master/snes.png|alt=octocat]]

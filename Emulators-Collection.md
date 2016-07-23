@@ -1,0 +1,275 @@
+## MAME 0.106 (AdvMAME / Advanced MAME 1.2)
+
+There are a few different version of MAME (Multiple Arcade Machine Emulator) for Raspberry Pi. This release 2006 MAME 0.160 ROMSet (AdvMAME 1.2) performs better with the Raspberry Pi limited resources.
+
+#### Dependences Libraries
+```
+» SDL1 Simple DirectMedia Layer
+```
+```
+apt-get install -y libsdl1.2-dev libsdl-image1.2 libsdl-image1.2-dev libsdl-mixer1.2 libsdl-mixer1.2-dev libsdl-net1.2 libsdl-net1.2-dev libsdl-ttf2.0-0 libsdl-ttf2.0-dev libfreetype6
+```
+#### Sources / Repositories
+aa
+```
+wget http://sheasilverman.com/rpi/raspbian/debs/advancemame_1.2-1_armhf.deb
+```
+#### Compile / Installation
+```
+dpkg -i advancemame_1.2-1_armhf.deb
+```
+
+#### Configuration / Settings
+A configuration file advmame.rc is placed in the `~/.advance/` directory. The file holds a huge list of default settings. We must edit this file to make everything work.
+```
+cd ~/.advance/
+vi advmame.rc
+```
+proceed to change the following settings:
+```
+device_mouse none
+misc_freeplay yes
+misc_quiet yes
+record_sound no
+record_video no
+```
+
+##### Monitor TV Display
+
+If the Pi is connected to a HDMI TV or monitor add the following to your settings.
+```
+device_video_clock 5 – 50 / 15.62 / 50 ; 5 – 50 / 15.73 / 60
+```
+
+For Pi using a HDMI to VGA converter this setting worked well for me.
+```
+device_video_clock 5 – 50 / 15.75 / 50
+```
+
+#### Data Files Location
+```
+mkdir /vemu/mame/roms
+```
+#### Launch Application
+aa
+```
+```
+
+## Nintendo Entertaiment System (NES)
+
+Fceux Nintendo Famicom/NES. Ported an optimised version of Fceux. All criteria considered it is currently the best emulator for the system on the Raspberry Pi. 
+
+#### Dependences Libraries
+```
+» SDL1 Simple DirectMedia Layer
+```
+
+#### Sources / Repositories
+FCEUX 2.2.1 is a Nintendo Entertainment System (NES), Famicom, and Famicom Disk System (FDS) emulator.
+The main goal is vsynced PAL/NTSC video and good sound (but without uber-filters).
+Get it here:
+```
+wget https://www.dropbox.com/s/uu751ibdqmvq0co/fceux.zip
+```
+
+#### Compile / Installation
+Unpack binary from zip to some folder in your home folder.
+Then remove `~/.fceux` folder (if you installed fceux already by another way).
+
+#### Configuration home/.fceux/fceux.cfg
+
+##### PS3 Remote Controller Mapping
+
+##### NES 8Bitdo FC30 GamePad Bluetooth Mapping
+```
+SDL.Input.GamePad.0A = 1
+SDL.Input.GamePad.0B = 4
+SDL.Input.GamePad.0DeviceNum = 0
+SDL.Input.GamePad.0Down = 32769
+SDL.Input.GamePad.0Left = 49152
+SDL.Input.GamePad.0Right = 32768
+SDL.Input.GamePad.0Select = 10
+SDL.Input.GamePad.0Start = 11
+SDL.Input.GamePad.0TurboA = 0
+SDL.Input.GamePad.0TurboB = 3
+SDL.Input.GamePad.0Up = 49153
+```
+```
+SDL.Input.GamePad.0DeviceType = Joystick
+```
+
+#### Launch Application
+To launch fceux you need to provide rom name in command line because there is no GUI.
+```
+./fceux <rom file>
+```
+
+## Super Nintendo (SNES)
+
+PiSNES Nintendo Super Famicom/SNES. Ported an optimised version of Snes9x. All criteria considered it is currently the best emulator for the system on the Raspberry Pi. 
+
+#### Dependences Libraries
+```
+» SDL1 Simple DirectMedia Layer
+```
+#### Sources / Repositories
+PiSNES released - Super Nintendo Emulator port based on SNES9X 1.39
+```
+wget http://sourceforge.net/projects/pisnes/?source=typ_redirect
+```
+```
+mkdir /vemu/pisnes
+```
+#### Configure / Installation
+
+```
+root@raspberrypi:/vemu/pisnes# vi snes9x.cfg
+```
+##### Controlles configuration NES30 8Bitdo
+```
+[Joystick]
+# Get codes from "jstest /dev/input/js0"
+# from package "joystick"
+# Defaults to XBOX 360 controller
+A_1=1
+B_1=0
+X_1=3
+Y_1=4
+L_1=6
+R_1=7
+START_1=11
+SELECT_1=10
+QUIT=99
+ACCEL=99
+QLOAD=99
+QSAVE=99
+#Joystick axis
+JA_LR=0
+JA_UD=1
+#Joystick DPAD buttons
+LEFT_1=99
+RIGHT_1=99
+UP_1=99
+DOWN_1=99
+#player 2 button configuration
+A_2=99
+B_2=99
+X_2=99
+Y_2=99
+L_2=99
+R_2=99
+START_2=99
+SELECT_2=99
+#Joystick axis
+JA_LR_2=0
+JA_UD_2=1
+#Joystick DPAD buttons
+LEFT_2=99
+RIGHT_2=99
+UP_2=99
+DOWN_2=99
+```
+#### Data Files Location
+```
+mkdir /vemu/roms/snes
+```
+#### Launch Application (Notes and Comments)
+
+##### Super Mario All Stars (FIXED)
+To play Super Mario All Stars you need to play first to Mario 2 exit and you can play to all versions.
+
+## Sega Master System (SMS)
+
+OsmOse Sega Master System/Game Gear. Compiled OsmOse (Built from Vedder Bruno’s Source Code). All criteria considered it is currently the best emulator for the system on the Raspberry Pi. 
+
+#### Dependences Libraries
+```
+» SDL1 Simple DirectMedia Layer
+```
+#### Sources / Repositories
+```
+wget https://www.dropbox.com/s/z6l69wge8q1xq7r/osmose-0.8.1%2Brpi20121122.tar.bz2
+git clone https://github.com/RetroPie/osmose-rpi.git
+```
+#### Compile / Installation
+aa
+#### Data Files Location
+```
+mkdir /vemu/mastersystem/roms
+```
+#### Launch Application
+aa
+```
+```
+
+## Sega Mega Drive / Genesis
+
+Picodrive from Notaz is 1.91 Sega MegaDrive/Genesis, SEGA/MEGA CD & 32X. Produced an Optimized version of PicoDrive (from Notaz’s original Code). Mega/Sega CD and 32X Titles all work flawlessly, Fullscreen, even in XWindows! Included in the download are two versions, one for the Pi1 and a Pi2 Binary with further optimizations. All criteria considered it is currently the best emulator for the system on the Raspberry Pi.
+
+#### Dependences Libraries
+```
+» SDL1 Simple DirectMedia Layer
+```
+```
+apt-get install libsdl1.2-dev
+```
+#### Sources / Repositories
+```
+wget http://fdarcel.free.fr/picodrive-rpi-chips-0_1.bz2
+wget http://sourceforge.net/projects/dgen/files/dgen/1.33/dgen-sdl-1.33.tar.gz
+```
+```
+git clone https://github.com/Chips-fr/picodrive-rpi.git
+```
+
+#### Compile / Installation
+```
+tar jxf picodrive-rpi-chips-0_1.bz2
+tar zxvf dgen-sdl-1.33.tar.gz 
+```
+
+```
+export CC=gcc-4.8
+export CXX=g++-4.8
+./configure --platform=rpi2
+make
+```
+
+Access into the directory where you uncompressed the source code and Type -
+```
+./configure --disable-opengl 
+```
+The “Default” configuration uses Open GL rendering, which DOES NOT work on the RPi! Without this addition it will run, but you will have to add a Boolean expression to turn off Open GL rendering EVERY TIME its run!!!
+```
+make
+make install (Optional, but useful in this case as running straight from Terminal (Not in X) gives a significant performance increase and negates the need for “CDing” into the folder when you want to use it!) 
+```
+
+Exit Terminal 
+Make an appropriately named folder (I called mine dgenroms) and put any ROMS you have in it (NB DECOMPRESSED! See Above!) 
+
+#### Data Files Location
+```
+mkdir /vemu/genesis/rom
+```
+#### Launch Application
+To Run dgen from a Terminal (Or Console) Type - 
+```
+dgen “folder name”/”game name”.”extension” (NB MUST have the File extension! .bin, .gen etc) 
+```
+
+```
+e.g. den /vemu/roms/genesis/sonic.bin 
+```
+
+CONTROLS GAME PAD:
+```
+Directional Control - Cursor Keys
+Button "A" - A
+Button "B" - S
+Button "C" - D
+Start - Enter
+Exit - ESC
+F5  Toggles "TV Modes": blur, scanline, interlace, swab, off 
+F6 Toggles "Scale" Modes: hqx, scale2x, default (NONE) 
+```

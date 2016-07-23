@@ -1,0 +1,134 @@
+## Rasbperry Debian (Miniban-Jessy)
+Build SDCard image system using MacOS.
+```
+diskutil list
+diskutil umountDisk /dev/disk2
+sudo dd bs=1m if=2016-05-27-raspbian-jessie-lite.img of=/dev/disk2
+```
+
+#### Rasbperry first login User/Password
+```
+User: pi
+Password: raspberry
+```
+```
+sudo su
+```
+## Rasbperry Setup ##
+
+#### Raspberry Pi Software Configuration Tool
+```
+sudo apt-get update
+```
+```
+sudo raspi-config
+```
+#### Expand Filesystem
+Ensures that all of the SD card storage is available to the OS. File system was expanded automatically during installation. 
+```
+raspi-config :: 1 Expand Filesystem
+```
+
+#### SSH Remote Server
+Enable/disable remote command line access to your Pi using SSH. Enter sudo raspi-config in the terminal, then navigate to ssh, hit Enter and select Enable or disable ssh server.
+```
+raspi-config :: 8 Advanzed Options :: A4 SSH
+```
+
+#### Console Autologin
+Autologin system to boot directly
+```
+raspi-config :: 3 Boot Options :: B2 Console Autologin (pi user)
+```
+
+#### Vim Editor (Fix Arrowkeys)
+```
+echo "set nocompatible" > ~/.vimrc
+echo "set backspace=indent,eol,start" >> ~/.vimrc
+```
+
+#### Change System Locale
+Edit .bashrc, a shell script that Bash runs whenever it is started interactively. 
+```
+vi ~/.bashrc
+```
+You can put any command in that file that you could type at the startup.
+```
+LC_ALL="C"
+export LC_ALL
+```
+
+#### WIFI
+Open the wpa-supplicant configuration file in nano:
+```
+sudo vi /etc/wpa_supplicant/wpa_supplicant.conf
+```
+Go to the bottom of the file and add the following:
+```
+network={
+    ssid="The_ESSID_from_earlier"
+    psk="Your_wifi_password"
+}
+```
+
+#### ExtFat support
+```
+ apt-get install -y exfat-fuse
+```
+
+#### Manage Disk on System
+```
+df -h
+fdisk -l
+mount /dev/sda1 /media
+```
+#### Rename files to lowercase
+```
+find . -depth -exec rename 's/(.*)\/([^\/]*)/$1\/\L$2/' {} \;
+```
+
+## VEmu Platform Directory
+Create VEmu base directory, all the apps and routes will be in this base working directory.
+```
+mkdir /vemu
+```
+
+## Debian Essentials Dependences
+All dependences needed to build sucessufuly the applications from source.
+```
+apt-get install -y build-essential
+```
+#### Basic Building Tools
+```
+apt-get install -y make automake cmake git subversion checkinstall unzip
+```
+## Advanced Library Dependences
+```
+apt-get install -y libraspberrypi-bin libraspberrypi-dev libraspberrypi-doc
+```
+```
+apt-get install -y libesd0-dev libflac-dev libfluidsynth-dev libfreetype6 libfreetype6-dev libjpeg-dev libmikmod2-dev libmodplug-dev libogg-dev libpng12-dev libtiff5-dev libvorbis-dev libvorbisidec-dev libwebp-dev
+```
+```
+apt-get install -y libboost-date-time-dev libboost-filesystem-dev libboost-locale-dev libboost-system-dev
+apt-get install -y libcurl4-openssl-dev libdbus-1-dev libeigen3-dev libfreeimage-dev libphysfs1 libudev-dev libvpx-dev libzip-dev 
+apt-get install -y freepats libasound2 libasound2-dev libsndfile1-dev timidity
+```
+#### Graphic Libraries (MESA)
+Install mesa egl includes (EGL, GLES, GLESv2 and KHR).
+```
+apt-get install -y libgegl-dev libegl1-mesa libegl1-mesa-dev 
+```
+```
+apt-get install -y libgles1-mesa libgles1-mesa-dev libgles2-mesa libgles2-mesa-dev
+```
+#### SDL 1.2 Library
+```
+apt-get install -y libsdl1.2-dev libsdl-image1.2 libsdl-image1.2-dev libsdl-mixer1.2 libsdl-mixer1.2-dev libsdl-net1.2 libsdl-net1.2-dev libsdl-ttf2.0-0 libsdl-ttf2.0-dev
+```
+#### Update Libraries System References
+After install all dependences libraries its recommended purge system:
+```
+apt-get -y autoremove --purge
+ldconfig
+```

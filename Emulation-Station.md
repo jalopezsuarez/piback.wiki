@@ -64,25 +64,10 @@ chmod +x /etc/profile.d/emulationstation.sh
 
 For these reason you can use PiBack application, which block system until a gamepad is detected. Once is detected any gamepad (bluetooth), PiBack goes to background and will monitorize every gamepad keypress to allow you exists from any Emulator with a combination of two keys with a 1 second delay. For example you can use PiBack to exit "FCEUX" emulator with START+SELECT keys pressing it 1 second.
 
-Script that runs on startup:
+Script that runs on startup. Add the follow to the end of the file `/etc/profile`:
 ```
-#!/bin/bash
-
-if [[ $(id -u) -eq 0 ]]; then
-    echo -e "\033[1;37m[\033[1;31mFAILED\033[0m] EmulationStation should not be run as root.\033[0m"
-    exit 1
-fi
-
-if [ "`tty`" != "/dev/tty1" ]; then
-   echo -e "\033[1;37m[\033[1;31mFAILED\033[0m] EmulationStation need an HDMI-enabled TV or monitor.\033[0m"
-   exit 1
-fi
-
-/vemu/piback/piback
-sleep 6
-
-echo -e "\n\033[1;37m[  \033[1;32mOK\033[0m  \033[1;37m] Launched EmulationStation.\033[0m"
-emulationstation --no-exit > /dev/null 2>&1
+[ -n "${SSH_CONNECTION}" ] || /vemu/piback/piback --ini /vemu/piback/piback.ini
+[ -n "${SSH_CONNECTION}" ] || emulationstation --no-exit > /dev/null 2>&1
 ```
 
 #### EmulationStation Input Confguration

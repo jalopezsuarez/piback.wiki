@@ -53,12 +53,7 @@ emulationstation
 ```
 
 #### Application Environment Setup Using /etc/profile.d/* (Debian startup process)
-When a user logs in, environment variables are set from various places.  That includes `/etc/profile` (for all users). Then all the files in the `/etc/profile.d` directory. Then `~/.bash_profile`, then `~/.bashrc`.
-A good place to put specific startups is `/etc/profile.d/`.
-```
-vi /etc/profile.d/emulationstation.sh
-chmod +x /etc/profile.d/emulationstation.sh
-```
+When a user logs in, environment variables are set from various places.  That includes `/etc/profile` (for all users). Then all the files in the `/etc/profile.d` directory. Then `~/.bash_profile`, then `~/.bashrc`. A good place to put specific startups is `/etc/profile.d/`.
 
 !IMPORTANT. There is a bug with EmulationStation initialisation. If you boot you RaspberryPi system and EmulationStation is on boot init process, EmulationStation needs the gamepads linked and working before start, otherwise EmulationStation can't recognise these gamepads (bluetooth) and ask you for setup again.
 

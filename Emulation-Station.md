@@ -1,0 +1,500 @@
+## Emulation Station
+#### Dependences Libraries
+```
+apt-get install -y libudev-dev libasound2-dev libdbus-1-dev libraspberrypi0 libraspberrypi-bin libraspberrypi-dev
+apt-get install -y libboost-system-dev libboost-filesystem-dev libboost-date-time-dev libboost-locale-dev libfreeimage-dev libfreetype6-dev libeigen3-dev libcurl4-openssl-dev libasound2-dev cmake g++-4.8
+```
+```
+sudo ldconfig
+```
+#### Sources / Repositories
+```
+mkdir /vemu/emulationstation
+cd /vemu/emulationstation
+```
+```
+git clone https://github.com/Aloshi/EmulationStation
+```
+#### Set the minimum amount of RAM to the GPU
+Set the minimum amount of RAM to the GPU
+```
+sudo raspi-config
+sudo nano /boot/config.txt
+# change "gpu_mem = 32" to "gpu_mem = 128" or "gpu_mem = 256", depending on your Pi model
+sudo reboot
+```
+#### Compile / Installation
+```
+cd EmulationStation
+git checkout unstable
+# On the RPi 2, you may need to add '-DFREETYPE_INCLUDE_DIRS=/usr/include/freetype2/' before the period.
+# See issue #384 on GitHub for details.
+cmake -DCMAKE_CXX_COMPILER=g++-4.8 -DFREETYPE_INCLUDE_DIRS=/usr/include/freetype2/
+make
+```
+Install to n to `/usr/local/bin/emulationstation`, you can do:
+```
+make install
+```
+#### Reset GPU RAM to normal values and reboot
+Reset GPU RAM to normal values and reboot
+```
+sudo raspi-config
+sudo nano /boot/config.txt
+# change "gpu_mem = 32" to "gpu_mem = 128" or "gpu_mem = 256", depending on your Pi model
+sudo reboot
+```
+
+
+#### Launch Application
+Which will let you just type `emulationstation` to run it.
+```
+emulationstation
+```
+
+#### Application Environment Setup Using /etc/profile.d/* (Debian startup process)
+When a user logs in, environment variables are set from various places.  That includes `/etc/profile` (for all users). Then all the files in the `/etc/profile.d` directory. Then `~/.bash_profile`, then `~/.bashrc`.
+A good place to put specific startups is `/etc/profile.d/`.
+```
+vi /etc/profile.d/emulationstation.sh
+chmod +x /etc/profile.d/emulationstation.sh
+```
+
+!IMPORTANT. There is a bug with EmulationStation initialisation. If you boot you RaspberryPi system and EmulationStation is on boot init process, EmulationStation needs the gamepads linked and working before start, otherwise EmulationStation can't recognise these gamepads (bluetooth) and ask you for setup again.
+
+For these reason you can use PiBack application, which block system until a gamepad is detected. Once is detected any gamepad (bluetooth), PiBack goes to background and will monitorize every gamepad keypress to allow you exists from any Emulator with a combination of two keys with a 1 second delay. For example you can use PiBack to exit "FCEUX" emulator with START+SELECT keys pressing it 1 second.
+
+Script that runs on startup:
+```
+#!/bin/bash
+
+if [[ $(id -u) -eq 0 ]]; then
+    echo -e "\033[1;37m[\033[1;31mFAILED\033[0m] EmulationStation should not be run as root.\033[0m"
+    exit 1
+fi
+
+if [ "`tty`" != "/dev/tty1" ]; then
+   echo -e "\033[1;37m[\033[1;31mFAILED\033[0m] EmulationStation need an HDMI-enabled TV or monitor.\033[0m"
+   exit 1
+fi
+
+/vemu/piback/piback
+sleep 6
+
+echo -e "\n\033[1;37m[  \033[1;32mOK\033[0m  \033[1;37m] Launched EmulationStation.\033[0m"
+emulationstation --no-exit > /dev/null 2>&1
+```
+
+#### EmulationStation Input Confguration
+
+##### Keyboard Configuration
+
+```
+<inputConfig type="keyboard" deviceName="Keyboard" deviceGUID="-1">
+	<input name="a" type="key" id="13" value="1" />
+	<input name="b" type="key" id="27" value="1" />
+	<input name="down" type="key" id="1073741905" value="1" />
+	<input name="left" type="key" id="1073741904" value="1" />
+	<input name="pagedown" type="key" id="1073741902" value="1" />
+	<input name="pageup" type="key" id="1073741899" value="1" />
+	<input name="right" type="key" id="1073741903" value="1" />
+	<input name="select" type="key" id="9" value="1" />
+	<input name="start" type="key" id="32" value="1" />
+	<input name="up" type="key" id="1073741906" value="1" />
+</inputConfig>
+```
+
+##### PS3 Controller EmulationStation
+
+Sample file configuration controls for PS3 controller from `~/.emulationstation/es_input.cfg`
+```
+<inputConfig type="joystick" deviceName="Sony Computer Entertainment Wireless Controller" deviceGUID="050000004c0500006802000000010000">
+	<input name="left" type="button" id="7" value="1" />
+	<input name="right" type="button" id="5" value="1" />
+	<input name="up" type="button" id="4" value="1" />
+	<input name="down" type="button" id="6" value="-1" />
+	<input name="select" type="button" id="0" value="-1" />
+	<input name="start" type="button" id="3" value="1" />
+	<input name="a" type="button" id="14" value="1" />
+	<input name="b" type="button" id="15" value="-1" />
+	<input name="pagedown" type="button" id="13" value="-1" />
+	<input name="pageup" type="button" id="12" value="1" />
+</inputConfig>
+```
+
+##### NES30 8Bitdo Gampead Joystick
+```
+<inputConfig type="joystick" deviceName="8Bitdo NES30 GamePad Joystick" deviceGUID="05000000202800000900000000010000">
+	<input name="a" type="button" id="1" value="1" />
+	<input name="b" type="button" id="4" value="1" />
+	<input name="down" type="axis" id="1" value="1" />
+	<input name="left" type="axis" id="0" value="-1" />
+	<input name="pagedown" type="button" id="7" value="1" />
+	<input name="pageup" type="button" id="6" value="1" />
+	<input name="right" type="axis" id="0" value="1" />
+	<input name="select" type="button" id="10" value="1" />
+	<input name="start" type="button" id="11" value="1" />
+	<input name="up" type="axis" id="1" value="-1" />
+</inputConfig>
+```
+#### Data Files Location
+Sample file configuration systems emulator definitions `~/.emulationstation/es_systems.cfg`
+```
+<!-- This is the EmulationStation Systems configuration file.
+All systems must be contained within the <systemList> tag.-->
+
+<systemList>
+        <system>
+                <name>snes</name>
+                <fullname>Super Nintendo</fullname>
+                <path>/vemu/roms/snes</path>
+                <extension>.smc .sfc .fig .swc .SMC .SFC .FIG .SWC</extension>
+                <command>/vemu/pisnes/snes9x %ROM%</command>
+                <platform>snes</platform>
+                <theme>snes</theme>
+        </system>
+        <system>
+                <name>nes</name>
+                <fullname>Nintendo Entertainment System</fullname>
+                <path>/vemu/roms/nes</path>
+                <extension>.nes .NES</extension>
+                <command>/vemu/fceux/fceux %ROM%</command>
+                <platform>nes</platform>
+                <theme>nes</theme>
+        </system>
+</systemList>
+```
+
+[SAMPLE! ]Full sample like this:
+```
+<systemList>
+
+    <system>
+        <fullname>Amiga</fullname>
+        <name>amiga</name>
+        <path>~/RetroPie/roms/amiga</path>
+        <extension>.adf .ADF</extension>
+        <command>/opt/retropie/emulators/uae4rpi/startAmigaDisk.sh %ROM%</command>
+        <platform>amiga</platform>
+        <theme>amiga</theme>
+    </system>
+
+    <system>
+        <fullname>Apple II</fullname>
+        <name>apple2</name>
+        <path>~/RetroPie/roms/apple2</path>
+        <extension>.txt</extension>
+        <command>/opt/retropie/emulators/linapple-src_2a/Start.sh</command>
+        <platform>apple2</platform>
+        <theme>apple2</theme>
+    </system>
+
+    <system>
+        <fullname>Atari 800</fullname>
+        <name>atari800</name>
+        <path>~/RetroPie/roms/atari800</path>
+        <extension>.xex .XEX</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/atari800-3.0.0/installdir/bin/atari800 %ROM%"</command>
+        <platform>atari800</platform>
+        <theme>atari800</theme>
+    </system>
+
+    <system>
+        <fullname>Atari 2600</fullname>
+        <name>atari2600</name>
+        <path>~/RetroPie/roms/atari2600</path>
+        <extension>.a26 .A26 .bin .BIN .rom .ROM .zip .ZIP .gz .GZ</extension>
+        <!-- alternatively: <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "stella %ROM%"</command> -->
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/stella-libretro/stella_libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/atari2600/retroarch.cfg  %ROM%"</command>
+        <platform>atari2600</platform>
+        <theme>atari2600</theme>
+    </system>
+
+    <system>
+        <fullname>Atari ST/STE/Falcon</fullname>
+        <name>atariststefalcon</name>
+        <path>~/RetroPie/roms/atariststefalcon</path>
+        <extension>.st .ST .img .IMG .rom .ROM .ipf .IPF</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "hatari %ROM%"</command>
+        <platform>atarist</platform>
+        <theme>atarist</theme>
+    </system>
+
+    <system>
+        <fullname>Apple Macintosh</fullname>
+        <name>macintosh</name>
+        <path>~/RetroPie/roms/macintosh</path>
+        <extension>.txt</extension>
+        <!-- alternatively: <command>sudo modprobe snd_pcm_oss && xinit /opt/retropie/emulators/basiliskii/installdir/bin/BasiliskII</command> -->
+        <!-- ~/.basilisk_ii_prefs: Setup all and everything under X, enable fullscreen and disable GUI -->
+        <command>xinit /opt/retropie/emulators/basiliskii/installdir/bin/BasiliskII</command>
+        <platform></platform>
+        <theme>macintosh</theme>
+    </system>
+
+    <system>
+        <fullname>C64</fullname>
+        <name>c64</name>
+        <path>~/RetroPie/roms/c64</path>
+        <extension>.crt .CRT .d64 .D64 .g64 .G64 .t64 .T64 .tap .TAP .x64 .X64 .zip .ZIP</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 4 "/opt/retropie/emulators/vice-2.4/installdir/bin/x64 -sdlbitdepth 16 %ROM%"</command>
+        <platform>c64</platform>
+        <theme>c64</theme>
+    </system>
+
+    <system>
+        <fullname>Amstrad CPC</fullname>
+        <name>amstradcpc</name>
+        <path>~/RetroPie/roms/amstradcpc</path>
+        <extension>.cpc .CPC .dsk .DSK</extension>
+        <command>/opt/retropie/emulators/cpc4rpi-1.1/cpc4rpi %ROM%</command>
+        <platform></platform>
+        <theme>amstradcpc</theme>
+    </system>
+
+    <system>
+        <fullname>Final Burn Alpha</fullname>
+        <name>fba</name>
+        <path>~/RetroPie/roms/fba</path>
+        <extension>.zip .ZIP .fba .FBA</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/pifba/fba2x %ROM%" </command>
+        <!-- alternatively: <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/fba-libretro/svn-current/trunk/fb_alpha_libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/fba/retroarch.cfg  %ROM%"</command> -->
+        <platform>arcade</platform>
+        <theme></theme>
+    </system>
+
+    <system>
+        <fullname>Game Boy</fullname>
+        <name>gb</name>
+        <path>~/RetroPie/roms/gb</path>
+        <extension>.gb .GB</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/gambatte-libretro/libgambatte/gambatte_libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/gb/retroarch.cfg %ROM%"</command>
+        <platform>gb</platform>
+        <theme>gb</theme>
+    </system>
+
+    <system>
+        <fullname>Game Boy Advance</fullname>
+        <name>gba</name>
+        <path>~/RetroPie/roms/gba</path>
+        <extension>.gba .GBA</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 4 "/opt/retropie/emulators/gpsp/raspberrypi/gpsp %ROM%"</command>
+        <platform>gba</platform>
+        <theme>gba</theme>
+    </system>
+
+    <system>
+        <fullname>Game Boy Color</fullname>
+        <name>gbc</name>
+        <path>~/RetroPie/roms/gbc</path>
+        <extension>.gbc .GBC</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/gambatte-libretro/libgambatte/gambatte_libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/gbc/retroarch.cfg %ROM%"</command>
+        <platform>gbc</platform>
+        <theme>gbc</theme>
+    </system>
+
+    <system>
+        <fullname>Sega Game Gear</fullname>
+        <name>gamegear</name>
+        <path>~/RetroPie/roms/gamegear</path>
+        <extension>.gg .GG</extension>
+        <command>/opt/retropie/emulators/osmose-0.8.1+rpi20121122/osmose %ROM% -joy -tv -fs</command>
+        <platform>gamegear</platform>
+        <theme>gamegear</theme>
+    </system>
+
+    <system>
+        <fullname>Intellivision</fullname>
+        <name>intellivision</name>
+        <path>~/RetroPie/roms/intellivision</path>
+        <extension>.int .INT .bin .BIN</extension>
+        <command>/opt/retropie/emulators/jzintv-1.0-beta4/bin/jzintv -z1 -f1 -q %ROM%</command>
+        <platform>intellivision</platform>
+        <theme></theme>
+    </system>
+
+    <system>
+        <fullname>MAME</fullname>
+        <name>mame</name>
+        <path>~/RetroPie/roms/mame</path>
+        <extension>.zip .ZIP</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 4 "/opt/retropie/emulators/mame4all-pi/mame %BASENAME%"</command>
+        <!-- alternatively: <command>/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/imame4all-libretro/libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/mame/retroarch.cfg %ROM% </command> -->
+        <platform>arcade</platform>
+        <theme>mame</theme>
+    </system>
+
+    <system>
+        <fullname>MSX</fullname>
+        <name>msx</name>
+        <path>~/RetroPie/roms/msx</path>
+        <extension>.rom .ROM</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 4 "/opt/retropie/emulators/openmsx-0.10.0/derived/arm-linux-opt/bin/openmsx %BASENAME%"</command>
+        <platform></platform>
+        <theme>msx</theme>
+    </system>
+
+    <system>
+        <fullname>PC (x86)</fullname>
+        <name>pc</name>
+        <path>~/RetroPie/roms/pc</path>
+        <extension>.txt</extension>
+        <command>/opt/retropie/emulators/rpix86/Start.sh</command>
+        <platform>pc</platform>
+        <theme>pc</theme>
+    </system>
+
+    <system>
+        <fullname>NeoGeo</fullname>
+        <name>neogeo</name>
+        <path>~/RetroPie/roms/neogeo</path>
+        <extension>.zip .ZIP .fba .FBA</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/pifba/fba2x %ROM%" </command>
+        <!-- alternatively: <command>/opt/retropie/emulators/gngeo-pi-0.85/installdir/bin/arm-linux-gngeo -i /opt/retropie/roms/neogeo -B /opt/retropie/emulators/gngeo-pi-0.85/neogeobios %ROM%</command> -->
+        <platform>neogeo</platform>
+        <theme>neogeo</theme>
+    </system>
+
+    <system>
+        <fullname>Nintendo Entertainment System</fullname>
+        <name>nes</name>
+        <path>~/RetroPie/roms/nes</path>
+        <extension>.nes .NES</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 4 "/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/fceu-next/fceumm-code/fceumm_libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/nes/retroarch.cfg  %ROM%"</command>
+        <platform>nes</platform>
+        <theme>nes</theme>
+    </system>
+
+    <system>
+        <fullname>Nintendo 64</fullname>
+        <name>n64</name>
+        <path>~/RetroPie/roms/n64</path>
+        <extension>.z64 .Z64 .n64 .N64 .v64 .V64</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "cd /opt/retropie/emulators/mupen64plus-rpi/test/ && ./mupen64plus %ROM%"</command>
+        <platform>n64</platform>
+        <theme>n64</theme>
+    </system>
+
+    <system>
+        <fullname>TurboGrafx 16 (PC Engine)</fullname>
+        <name>pcengine</name>
+        <path>~/RetroPie/roms/pcengine</path>
+        <extension>.pce .PCE</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/mednafen-pce-libretro/libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/pcengine/retroarch.cfg %ROM%"</command>
+        <!-- alternatively: <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/mednafenpcefast/mednafen_pce_fast_libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/pcengine/retroarch.cfg %ROM%"</command> -->
+        <platform>pcengine</platform>
+        <theme>pcengine</theme>
+    </system>
+
+    <system>
+        <fullname>Ports</fullname>
+        <name>ports</name>
+        <path>~/RetroPie/roms/ports</path>
+        <extension>.sh .SH</extension>
+        <command>%ROM%</command>
+        <platform>pc</platform>
+        <theme>ports</theme>
+    </system>
+
+    <system>
+        <fullname>ScummVM</fullname>
+        <name>scummvm</name>
+        <path>~/RetroPie/roms/scummvm</path>
+        <extension>.exe .EXE</extension>
+        <command>scummvm</command>
+        <platform>pc</platform>
+        <theme>scummvm</theme>
+    </system>
+
+    <system>
+        <fullname>Sega Master System / Mark III</fullname>
+        <name>mastersystem</name>
+        <path>~/RetroPie/roms/mastersystem</path>
+        <extension>.sms .SMS</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 4 "/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/picodrive/picodrive_libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/mastersystem/retroarch.cfg  %ROM%"</command>
+        <!-- alternatively: <command>/opt/retropie/emulators/osmose-0.8.1+rpi20121122/osmose %ROM% -joy -tv -fs</command> -->
+        <platform>mastersystem</platform>
+        <theme>mastersystem</theme>
+    </system>
+
+    <system>
+        <fullname>Sega Mega Drive / Genesis</fullname>
+        <name>megadrive</name>
+        <path>~/RetroPie/roms/megadrive</path>
+        <extension>.smd .SMD .bin .BIN .gen .GEN .md .MD .zip .ZIP</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 4 "/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/picodrive/picodrive_libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/megadrive/retroarch.cfg  %ROM%"</command>
+        <!-- alternatively: <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/dgen-sdl/installdir/bin/dgen -f -r /opt/retropie/configs/all/dgenrc %ROM%"</command> -->
+        <!-- alternatively: <command>export LD_LIBRARY_<path>"/opt/retropie/supplementary/dispmanx/SDL12-kms-dispmanx/build/.libs"; /opt/retropie/emulators/dgen-sdl/dgen %ROM%</path></command> -->
+        <platform>genesis,megadrive</platform>
+        <theme>megadrive</theme>
+    </system>
+
+    <system>
+        <fullname>Sega CD</fullname>
+        <name>segacd</name>
+        <path>~/RetroPie/roms/segacd</path>
+        <extension>.smd .SMD .bin .BIN .md .MD .zip .ZIP .iso .ISO</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/picodrive/picodrive_libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/segacd/retroarch.cfg  %ROM%"</command>
+        <!-- <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/dgen-sdl/dgen -f -r /opt/retropie/configs/all/dgenrc %ROM%"</command> -->
+        <!-- <command>export LD_LIBRARY_<path>"/opt/retropie/supplementary/dispmanx/SDL12-kms-dispmanx/build/.libs"; /opt/retropie/emulators/dgen-sdl/dgen %ROM%</path></command> -->
+        <platform>segacd</platform>
+        <theme>segacd</theme>
+    </system>
+
+    <system>
+        <fullname>Sega 32X</fullname>
+        <name>sega32x</name>
+        <path>~/RetroPie/roms/sega32x</path>
+        <extension>.32x .32X .smd .SMD .bin .BIN .md .MD .zip .ZIP</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/picodrive/picodrive_libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/sega32x/retroarch.cfg  %ROM%"</command>
+        <!-- <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/dgen-sdl/dgen -f -r /opt/retropie/configs/all/dgenrc %ROM%"</command> -->
+        <!-- <command>export LD_LIBRARY_<path>"/opt/retropie/supplementary/dispmanx/SDL12-kms-dispmanx/build/.libs"; /opt/retropie/emulators/dgen-sdl/dgen %ROM%</path></command> -->
+        <platform>sega32x</platform>
+        <theme>sega32x</theme>
+    </system>
+
+    <system>
+        <fullname>Sony Playstation 1</fullname>
+        <name>psx</name>
+        <path>~/RetroPie/roms/psx</path>
+        <extension>.img .IMG .7z .7Z .pbp .PBP .bin .BIN .cue .CUE</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 1 "/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/pcsx_rearmed/libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/psx/retroarch.cfg %ROM%"</command>
+        <platform>psx</platform>
+        <theme>psx</theme>
+    </system>
+
+    <system>
+        <fullname>Super Nintendo</fullname>
+        <name>snes</name>
+        <path>~/RetroPie/roms/snes</path>
+        <extension>.smc .sfc .fig .swc .SMC .SFC .FIG .SWC</extension>
+        <command>/opt/retropie/supplementary/runcommand/runcommand.sh 4 "/opt/retropie/emulators/RetroArch/installdir/bin/retroarch -L /opt/retropie/emulatorcores/pocketsnes-libretro/libretro.so --config /opt/retropie/configs/all/retroarch.cfg --appendconfig /opt/retropie/configs/snes/retroarch.cfg   %ROM%"</command>
+        <!-- alternatively: <command>/opt/retropie/emulators/snes9x-rpi/snes9x %ROM%</command> -->
+        <!-- alternatively: <command>/opt/retropie/emulators/pisnes/snes9x %ROM%</command> -->
+        <platform>snes</platform>
+        <theme>snes</theme>
+    </system>
+
+    <system>
+        <fullname>ZX Spectrum</fullname>
+        <name>zxspectrum</name>
+        <path>~/RetroPie/roms/zxspectrum</path>
+        <extension>.z80 .Z80 .ipf .IPF</extension>
+        <command>xinit fuse</command>
+        <!-- alternatively: <command>/opt/retropie/emulators/fbzx-2.10.0/fbzx %ROM%</command> -->
+        <platform>zxspectrum</platform>
+        <theme>zxspectrum</theme>
+    </system>
+
+    <system>
+        <fullname>Input Configuration</fullname>
+        <name>esconfig</name>
+        <path>~/RetroPie/roms/esconfig</path>
+        <extension>.py .PY</extension>
+        <command>%ROM%</command>
+        <platform>ignore</platform>
+        <theme>esconfig</theme>
+    </system>
+
+</systemList>
+```

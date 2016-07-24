@@ -71,6 +71,8 @@ network={
 }
 ```
 
+### Other Setups
+
 #### ExtFat support
 ```
  apt-get install -y exfat-fuse
@@ -85,6 +87,30 @@ mount /dev/sda1 /media
 #### Rename files to lowercase
 ```
 find . -depth -exec rename 's/(.*)\/([^\/]*)/$1\/\L$2/' {} \;
+```
+
+#### Unrar Descrompressor
+
+Getting rar and unrar working on Raspbian.
+```
+mkdir /vemu/unrar
+cd /vemu/unrar
+```
+
+Download and unpack:
+```
+wget http://www.rarlab.com/rar/unrarsrc-4.2.4.tar.gz
+gunzip -v unrarsrc-4.2.4.tar.gz 
+tar -xvf unrarsrc-4.2.4.tar
+```
+Compile
+```
+cd /vemu/unrar/unrar
+make -f makefile.unix
+```
+Install
+```
+sudo cp unrar /usr/local/bin
 ```
 
 ## VEmu Platform Directory

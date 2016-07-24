@@ -178,31 +178,7 @@ mkdir /vemu/roms/snes
 ##### Super Mario All Stars (FIXED)
 To play Super Mario All Stars you need to play first to Mario 2 exit and you can play to all versions.
 
-## Sega Master System (SMS)
-
-OsmOse Sega Master System/Game Gear. Compiled OsmOse (Built from Vedder Bruno’s Source Code). All criteria considered it is currently the best emulator for the system on the Raspberry Pi. 
-
-#### Dependences Libraries
-```
-» SDL1 Simple DirectMedia Layer
-```
-#### Sources / Repositories
-```
-wget https://www.dropbox.com/s/z6l69wge8q1xq7r/osmose-0.8.1%2Brpi20121122.tar.bz2
-git clone https://github.com/RetroPie/osmose-rpi.git
-```
-#### Compile / Installation
-aa
-#### Data Files Location
-```
-mkdir /vemu/mastersystem/roms
-```
-#### Launch Application
-aa
-```
-```
-
-## Sega Mega Drive / Genesis
+## Sega Mega Drive / Genesis / Sega Master System (SMS)
 
 Picodrive from Notaz is 1.91 Sega MegaDrive/Genesis, SEGA/MEGA CD & 32X. Produced an Optimized version of PicoDrive (from Notaz’s original Code). Mega/Sega CD and 32X Titles all work flawlessly, Fullscreen, even in XWindows! Included in the download are two versions, one for the Pi1 and a Pi2 Binary with further optimizations. All criteria considered it is currently the best emulator for the system on the Raspberry Pi.
 
@@ -216,7 +192,6 @@ apt-get install libsdl1.2-dev
 #### Sources / Repositories
 ```
 wget http://fdarcel.free.fr/picodrive-rpi-chips-0_1.bz2
-wget http://sourceforge.net/projects/dgen/files/dgen/1.33/dgen-sdl-1.33.tar.gz
 ```
 ```
 git clone https://github.com/Chips-fr/picodrive-rpi.git
@@ -225,7 +200,6 @@ git clone https://github.com/Chips-fr/picodrive-rpi.git
 #### Compile / Installation
 ```
 tar jxf picodrive-rpi-chips-0_1.bz2
-tar zxvf dgen-sdl-1.33.tar.gz 
 ```
 
 ```
@@ -250,26 +224,8 @@ Make an appropriately named folder (I called mine dgenroms) and put any ROMS you
 
 #### Data Files Location
 ```
-mkdir /vemu/genesis/rom
+mkdir /vemu/roms/genesis
 ```
-#### Launch Application
-To Run dgen from a Terminal (Or Console) Type - 
 ```
-dgen “folder name”/”game name”.”extension” (NB MUST have the File extension! .bin, .gen etc) 
-```
-
-```
-e.g. den /vemu/roms/genesis/sonic.bin 
-```
-
-CONTROLS GAME PAD:
-```
-Directional Control - Cursor Keys
-Button "A" - A
-Button "B" - S
-Button "C" - D
-Start - Enter
-Exit - ESC
-F5  Toggles "TV Modes": blur, scanline, interlace, swab, off 
-F6 Toggles "Scale" Modes: hqx, scale2x, default (NONE) 
+mkdir /vemu/roms/sms
 ```

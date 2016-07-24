@@ -229,3 +229,59 @@ mkdir /vemu/roms/genesis
 ```
 mkdir /vemu/roms/sms
 ```
+
+#### Controller Setup (8Bitdo SFC30 SNES)
+
+```
+binddev = sdl:8Bitdo SFC30 GamePad Joystick
+bind backspace = Fast forward
+bind escape = Enter Menu
+bind \xA0 = player1 A
+bind \xA1 = player1 B
+bind \xA3 = player1 X
+bind \xA4 = player1 Y
+bind \xA6 = player1 C
+bind \xA7 = player1 Z
+bind \xAA = player1 MODE
+bind \xAB = player1 START
+bind up = player1 UP
+bind down = player1 DOWN
+bind right = player1 RIGHT
+bind left = player1 LEFT
+bind f1 = Save State
+bind f2 = Load State
+bind f3 = Prev Save Slot
+bind f4 = Next Save Slot
+bind f5 = Switch Renderer
+bind f6 = Pico Prev page
+bind f7 = Pico Next page
+bind f8 = Pico Switch input
+```
+
+#### Controller Setup (8Bitdo SFC30 SNES)
+```
+binddev = sdl:8Bitdo NES30 GamePad Joystick
+bind backspace = Fast forward
+bind return = player1 START
+bind escape = Enter Menu
+bind \xA0 = player1 A
+bind \xA1 = player1 B
+bind \xA3 = player1 X
+bind \xA4 = player1 Y
+bind \xA6 = player1 C
+bind \xA7 = player1 Z
+bind \xAA = player1 MODE
+bind \xAB = player1 START
+bind up = player1 UP
+bind down = player1 DOWN
+bind right = player1 RIGHT
+bind left = player1 LEFT
+bind f1 = Save State
+bind f2 = Load State
+bind f3 = Prev Save Slot
+bind f4 = Next Save Slot
+bind f5 = Switch Renderer
+bind f6 = Pico Prev page
+bind f7 = Pico Next page
+bind f8 = Pico Switch input
+```

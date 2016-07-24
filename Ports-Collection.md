@@ -214,8 +214,7 @@ sudo ./ioquake3.arm
 
 ## Scumm
 
-Install scummvm and the OpenGL software rasterizer, since the touch screen frame buffer does not support the hardware OpenGL engine that the Pi provides:
-
+Install scummvm and the OpenGL software rasterizer, since the touch screen frame buffer does not support the hardware OpenGL engine that the Pi provides. This will also install dri drivers and some OpenGL utilities, such as glxgears to test performance.
 ```
 sudo apt-get install scummvm mesa-utils libgl1-mesa-dri libgl1-mesa-swx11
 ```
@@ -225,7 +224,16 @@ sudo apt-get install scummvm mesa-utils libgl1-mesa-dri libgl1-mesa-swx11
 mkdir /vemu/roms/scummvm
 ```
 
-#### Compile / Installation
+#### Configuration
+
+Easiest way to do this is to edit `~/.scummvmrc` (you have to have run ScummVM at least once for this) and edit the `[scummvm]` section to have these lines.
+```
+[scummvm]
+last_fullscreen_mode_width=480
+last_fullscreen_mode_height=320
+gfx_mode=opengl_nearest
+```
+
 Activar SCUMM modo joystick:
 ```
 DESCNAME=ScummVM

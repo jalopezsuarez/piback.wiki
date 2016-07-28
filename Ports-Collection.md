@@ -59,25 +59,23 @@ sudo dpkg -i ./d2x-rebirth_0.58.1-1_armhf.deb
 ```
 ## Doom
 #### Dependences Libraries
-```
 » SDL1 Simple DirectMedia Layer
-```
 ```
 apt-get install gcc build-essential libsdl1.2-dev libsdl1.2debian libsdl-image1.2 libsdl-image1.2-dev libsdl-mixer1.2 libsdl-mixer1.2-dev libsdl-net1.2 libsdl-net1.2-dev timidity
 ```
+```
+git clone https://github.com/rheit/zdoom.git
+```
 #### Sources / Repositories
 ```
-mkdir /vemu/doom
-cd /vemu/doom
-```
-```
-wget http://sourceforge.net/projects/prboom-plus/files/prboom-plus/2.5.1.3/prboom-plus-2.5.1.3.tar.gz
+mkdir /vemu/zdoom
+cd /vemu/zdoom
 ```
 #### Compile / Installation
 ```
-./configure
-make -j 3
-make install
+:q
+cmake -DCMAKE_BUILD_TYPE=Release
+make -j4
 ```
 #### Data Files Location
 ```
@@ -216,41 +214,26 @@ sudo ./ioquake3.arm
 
 Install scummvm and the OpenGL software rasterizer, since the touch screen frame buffer does not support the hardware OpenGL engine that the Pi provides. This will also install dri drivers and some OpenGL utilities, such as glxgears to test performance.
 ```
-sudo apt-get install scummvm mesa-utils libgl1-mesa-dri libgl1-mesa-swx11
+sudo apt-get install mesa-utils libgl1-mesa-dri libgl1-mesa-swx11
 ```
 
 #### Sources / Repositories
+aa
 ```
-mkdir /vemu/roms/scummvm
+wget http://scummvm.org/frs/scummvm/1.8.1/scummvm-1.8.1-raspberrypi.tar.gz
 ```
 
 #### Configuration
-
 Easiest way to do this is to edit `~/.scummvmrc` (you have to have run ScummVM at least once for this) and edit the `[scummvm]` section to have these lines.
-```
-[scummvm]
-last_fullscreen_mode_width=480
-last_fullscreen_mode_height=320
-gfx_mode=opengl_nearest
-```
 
-Activar SCUMM modo joystick:
-```
-DESCNAME=ScummVM
-NAME=scummvm
-PATH=/media/usb0/scummvm
-EXTENSION=.svm
-COMMAND=scummvm -f –joystick=0 %BASENAME%
-PLATFORMID=99
-```
 #### Data Files Location
 aa
 ```
-aa
+mkdir /vemu/roms/scummvm
 ```
 #### Launch Application
 aa
 ```
 cd /vemu/scummvm
-scummvm
+/vemu/scumm/scummvm --fullscreen --joystick 
 ```

@@ -145,6 +145,14 @@ All systems must be contained within the <systemList> tag.-->
         </system>
 </systemList>
 ```
+#### Themes Selectors
+
+You should use `/home/pi/.emulationstation/themes`. You may need to create the folder if it doesn’t exist already.
+In EmulationStation, press Start, select UI Settings, then select the Theme Set you installed. Select Back and the new theme should load.
+
+```
+git clone https://github.com/RetroPie/es-theme-carbon.git
+```
 
 [SAMPLE! ]Full sample like this:
 ```

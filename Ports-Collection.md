@@ -21,15 +21,78 @@ wget http://www.dxx-rebirth.com/download/dxx/res/d1xr-sc55-music.dxa
 ```
 dpkg -i ./d1x-rebirth_0.58.1-1_armhf.deb
 ```
-#### Data Files Location
-```
-/usr/share/games/d1x-rebirth
-```
+
 #### Launch Application
 ```
 /usr/games/d1x-rebitrh
 ```
+
+#### Data Files Location
+```
+/vemu/descent/d1x-rebirth
+```
+
+In order to play this game you need original game data.
+Unless you have original Descent CD (or shareware episode) you can get
+DRM-free version of Descent1 from Good Old Games (GOG.com) and extract game data files using "innoextract (>= 1.3)" utility.
+
+The following files are needed to be placed to "~/.d1x-rebirth":
+```
+    DESCENT.HOG
+    DESCENT.PIG
+```
+Optional multiplayer missions can be copied to "~/.d1x-rebirth/missions":
+```
+    CHAOS.HOG
+    CHAOS.MSN
+```
+
+#### Configuration file
+Copy configuration file template to game directory and customise it if necessary:
+
+```
+    mkdir ~/.d1x-rebirth ; \
+    cp /usr/share/doc/d1x-rebirth/examples/*.ini ~/.d1x-rebirth/
+```
+
+#### Addons
+
+The following addons can be downloaded from
+
+```
+    http://www.dxx-rebirth.com/addons/
+```
+
+They are to be saved to
+```
+    ~/.d1x-rebirth
+```
+
+#### High Resolution pack (recommended)
+Optional high resolution pack contains enhanced (640x480) menu and briefing images and fonts.
+```
+    mkdir ~/.d1x-rebirth ; cd ~/.d1x-rebirth ; \
+     wget --continue --timestamping http://www.dxx-rebirth.com/download/dxx/res/d1xr-hires.dxa
+```
+
+#### Soundtrack in OGG format – SC-55 Version
+
+This AddOn Pack will add a new version of the game’s original Soundtrack to DXX-Rebirth. For an authentic gaming experience, all music was recorded with the Roland Sound Canvas SC-55 MIDI Module as they were meant to be heard in the 90s.
+```
+    mkdir ~/.d1x-rebirth ; cd ~/.d1x-rebirth ; \
+    wget --continue --timestamping http://www.dxx-rebirth.com/download/dxx/res/d1xr-sc55-music.dxa
+```
+
+#### Soundtrack in OGG format – OPL3 Version
+
+This AddOn Pack will add a new version of the game’s original Soundtrack to DXX-Rebirth. For a nostalgic gaming experience, all music was recorded with the Yamaha YMF262 OPL3 Soundchip.
+```
+    mkdir ~/.d1x-rebirth ; cd ~/.d1x-rebirth ; \
+    wget --continue --timestamping http://www.dxx-rebirth.com/download/dxx/res/d1xr-opl3-music.dxa
+```
+
 ## Descent 2
+
 #### Dependences Libraries
 ```
 » SDL1 Simple DirectMedia Layer
@@ -44,6 +107,7 @@ cd /vemu/descent2
 ```
 ```	
 wget https://www-user.tu-chemnitz.de/~heinm/dxx/deb/d2x-rebirth_0.58.1-1_armhf.deb
+wget http://www.dxx-rebirth.com/download/dxx/res/d2xr-sc55-music.dxa
 ```	
 #### Compile / Installation
 ```	

@@ -7,15 +7,18 @@
 apt-get install -y scons libphysfs1 libphysfs-dev libncurses5-dev 
 ```
 
-#### Sources / Repositories
+#### Descent1 Textures
 ```
-wget https://www-user.tu-chemnitz.de/~heinm/dxx/deb/d1x-rebirth_0.58.1-1_armhf.deb
 wget http://www.dxx-rebirth.com/download/dxx/res/d1xr-hires.dxa
 wget http://www.dxx-rebirth.com/download/dxx/res/d1xr-sc55-music.dxa
 ```
 
-#### Compile / Installation
+#### Descent2 Textures
+```	
+wget http://www.dxx-rebirth.com/download/dxx/res/d2xr-sc55-music.dxa
+```
 
+#### Compile / Installation
 ```
 git clone https://github.com/dxx-rebirth/dxx-rebirth
 cd /vemu/dxx-rebirth
@@ -60,13 +63,11 @@ Copy configuration file template to game directory and customise it if necessary
 ```
 
 #### Addons
-
 The following addons can be downloaded from
 
 ```
     http://www.dxx-rebirth.com/addons/
 ```
-
 They are to be saved to
 ```
     ~/.d1x-rebirth
@@ -95,36 +96,6 @@ This AddOn Pack will add a new version of the game’s original Soundtrack to DX
     wget --continue --timestamping http://www.dxx-rebirth.com/download/dxx/res/d1xr-opl3-music.dxa
 ```
 
-## Descent 2
-
-#### Dependences Libraries
-```
-» SDL1 Simple DirectMedia Layer
-```
-```
-apt-get install -y libphysfs1
-```
-#### Sources / Repositories
-```
-mkdir /vemu/descent2
-cd /vemu/descent2
-```
-```	
-wget https://www-user.tu-chemnitz.de/~heinm/dxx/deb/d2x-rebirth_0.58.1-1_armhf.deb
-wget http://www.dxx-rebirth.com/download/dxx/res/d2xr-sc55-music.dxa
-```	
-#### Compile / Installation
-```	
-sudo dpkg -i ./d2x-rebirth_0.58.1-1_armhf.deb
-```
-#### Data Files Location
-```
-/usr/share/games/d2x-rebirth
-```
-#### Launch Application
-```
-/usr/games/d2x-rebitrh
-```
 ## Doom
 #### Dependences Libraries
 » SDL1 Simple DirectMedia Layer

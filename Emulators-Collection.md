@@ -246,9 +246,6 @@ apt-get install libsdl1.2-dev
 ```
 wget http://fdarcel.free.fr/picodrive-rpi-chips-0_1.bz2
 ```
-```
-git clone https://github.com/Chips-fr/picodrive-rpi.git
-```
 
 #### Compile / Installation
 ```

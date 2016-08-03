@@ -50,9 +50,62 @@ device_video_clock 5 – 50 / 15.75 / 50
 ```
 mkdir /vemu/mame/roms
 ```
-#### Launch Application
-aa
+#### Setup Controlles
+
+Configure HDMI TV and 8Bitdo SF30 controllers stored in configuration file `~/.advance/advmame.rc`
+
 ```
+device_video_clock 5 - 50 / 15.62 / 50 ; 5 - 50 / 15.73 / 60
+input_map[ui_up] joystick_digital[1,0,1,1]
+input_map[ui_down] joystick_digital[1,0,1,0]
+input_map[ui_left] joystick_digital[1,0,0,1]
+input_map[ui_right] joystick_digital[1,0,0,0]
+input_map[ui_select] joystick_button[1,11]
+input_map[ui_cancel] joystick_button[1,6] joystick_button[1,10]
+input_map[p1_up] joystick_digital[1,0,1,1]
+input_map[p1_down] joystick_digital[1,0,1,0]
+input_map[p1_left] joystick_digital[1,0,0,1]
+input_map[p1_right] joystick_digital[1,0,0,0]
+input_map[p1_doubleright_up] joystick_digital[1,0,0,0] joystick_digital[1,0,1,1]
+input_map[p1_doubleright_down] joystick_digital[1,0,0,0] joystick_digital[1,0,1,0]
+input_map[p1_doubleright_left]
+input_map[p1_doubleright_right]
+input_map[p1_doubleleft_up] joystick_digital[1,0,0,1] joystick_digital[1,0,1,1]
+input_map[p1_doubleleft_down] joystick_digital[1,0,0,1] joystick_digital[1,0,1,0]
+input_map[p1_doubleleft_left]
+input_map[p1_doubleleft_right]
+input_map[p1_button1] joystick_button[1,4]
+input_map[p1_button2] joystick_button[1,1]
+input_map[p1_button3] joystick_button[1,0]
+input_map[p1_button4] joystick_button[1,3]
+input_map[p1_button5] joystick_button[1,6]
+input_map[p1_button6] joystick_button[1,7]
+input_map[p1_button7]
+input_map[p1_button8]
+input_map[p1_button9]
+input_map[p1_button10]
+input_map[p2_up] joystick_digital[2,0,1,1]
+input_map[p2_down] joystick_digital[2,0,1,0]
+input_map[p2_left] joystick_digital[2,0,0,1]
+input_map[p2_right] joystick_digital[2,0,0,0]
+input_map[p2_doubleright_up] joystick_digital[2,0,0,0] joystick_digital[2,0,1,1]
+input_map[p2_doubleright_down] joystick_digital[2,0,0,0] joystick_digital[2,0,1,0]
+input_map[p2_doubleleft_up] joystick_digital[2,0,0,1] joystick_digital[2,0,1,1]
+input_map[p2_doubleleft_down] joystick_digital[2,0,0,1] joystick_digital[2,0,1,0]
+input_map[p2_button1] joystick_button[2,4]
+input_map[p2_button2] joystick_button[2,1]
+input_map[p2_button3] joystick_button[2,0]
+input_map[p2_button4] joystick_button[2,3]
+input_map[p2_button5] joystick_button[2,6]
+input_map[p2_button6] joystick_button[2,7]
+input_map[p2_button7]
+input_map[p2_button8]
+input_map[p2_button9]
+input_map[p2_button10]
+input_map[start1] joystick_button[1,11]
+input_map[start2] joystick_button[2,11]
+input_map[coin1] joystick_button[1,10]
+input_map[coin2] joystick_button[2,10]
 ```
 
 ## Nintendo Entertaiment System (NES)

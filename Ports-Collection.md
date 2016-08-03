@@ -1,35 +1,39 @@
-## Descent 1
+## Descent 1/2
+
 #### Dependences Libraries
-```
 » SDL1 Simple DirectMedia Layer
+
 ```
-```
-apt-get install -y libphysfs1
+apt-get install -y scons libphysfs1 libphysfs-dev libncurses5-dev 
 ```
 
 #### Sources / Repositories
-```
-mkdir /vemu/descent1
-cd /vemu/descent1
-```
 ```
 wget https://www-user.tu-chemnitz.de/~heinm/dxx/deb/d1x-rebirth_0.58.1-1_armhf.deb
 wget http://www.dxx-rebirth.com/download/dxx/res/d1xr-hires.dxa
 wget http://www.dxx-rebirth.com/download/dxx/res/d1xr-sc55-music.dxa
 ```
+
 #### Compile / Installation
+
 ```
-dpkg -i ./d1x-rebirth_0.58.1-1_armhf.deb
+git clone https://github.com/dxx-rebirth/dxx-rebirth
+cd /vemu/dxx-rebirth
+scons raspberrypi=1
 ```
 
 #### Launch Application
+Descent can't navigate the menus using the sticks or d-pad, which I find a bit strange. To fix it we build an application PiKeys witch simulate the keyboard using joystick. Disable all keyboards interaction keys from menu. Use PiKeys from PiBack to simulate keyboard using joystick (js0).
 ```
-/usr/games/d1x-rebitrh
+/vemu/piback/pikeys
 ```
+
+Create a launch script to launch
 
 #### Data Files Location
 ```
-/vemu/descent/d1x-rebirth
+/vemu/ports/descent1
+/vemu/ports/descent2
 ```
 
 In order to play this game you need original game data.
@@ -274,29 +278,81 @@ NOW to start your game.... Horay! Use this little line of code:
 sudo ./ioquake3.arm
 ```
 
-## Scumm
-
+## ScummVM
 Install scummvm and the OpenGL software rasterizer, since the touch screen frame buffer does not support the hardware OpenGL engine that the Pi provides. This will also install dri drivers and some OpenGL utilities, such as glxgears to test performance.
 ```
 sudo apt-get install mesa-utils libgl1-mesa-dri libgl1-mesa-swx11
 ```
 
 #### Sources / Repositories
-aa
+#### Get Sources
+
 ```
-wget http://scummvm.org/frs/scummvm/1.8.1/scummvm-1.8.1-raspberrypi.tar.gz
+https://m.reddit.com/r/RetroPie/comments/3fi5mj/ps3_controller_and_scummvm/
+mkdir /vemu/scummvm
+```
+
+```
+wget https://www.scummvm.org/frs/scummvm/1.8.1/scummvm-1.8.1.zip
+unzip scummvm-1.8.1.zip
+root@raspberrypi:/vemu/scummvm/scummvm-1.8.1/backends/events/sdl# 
+vi sdl-events.cpp
+```
+
+#### Scummvm keys 
+
+```
+https://m.reddit.com/r/RetroPie/comments/3fi5mj/ps3_controller_and_scummvm/
+```
+
+#### Scumm con solo un juego directo 
+
+```
+C:\Program Files\Leisure Suit Larry\scummvm.exe" -f -p "C:\Program Files\Leisure Suit Larry" lsl1 
+```
+
+#### Remap to PS3 controller
+
+This is the mapping I chose. Feel free to adjust to suit.
+
+Left mouse click -> Cross
+Right mouse click -> Circle
+Escape -> Square
+Period (skip text) -> Triangle
+Space (pause) -> Select
+F5 (in-game menu) -> Start
+
+To remap, you need to amend lines 45 to 50 in the file /backends/events/sdl/sdl-events.cpp so run the following command:
+
+```
+#define JOY_BUT_LMOUSE 14
+#define JOY_BUT_RMOUSE 13
+#define JOY_BUT_ESCAPE 15
+#define JOY_BUT_PERIOD 12
+#define JOY_BUT_SPACE 0
+#define JOY_BUT_F5 3
+```
+
+```
+cat /vemu/scummvm/scummvm.sh
+#!/bin/bash export SDL_MOUSE_RELATIVE=0 scummvm
+```
+
+Run the command (assuming /RetroPie-Setup is still the active folder)
+
+```
+./configure
+./make
 ```
 
 #### Configuration
 Easiest way to do this is to edit `~/.scummvmrc` (you have to have run ScummVM at least once for this) and edit the `[scummvm]` section to have these lines.
 
 #### Data Files Location
-aa
 ```
 mkdir /vemu/roms/scummvm
 ```
 #### Launch Application
-aa
 ```
 cd /vemu/scummvm
 /vemu/scumm/scummvm --fullscreen --joystick 

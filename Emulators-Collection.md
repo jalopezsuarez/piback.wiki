@@ -178,15 +178,15 @@ mkdir /vemu/pisnes
 ```
 root@raspberrypi:/vemu/pisnes# vi snes9x.cfg
 ```
-##### Controlles configuration NES30 8Bitdo
+##### Controlles configuration SFC 8Bitdo Controller
 ```
 [Joystick]
 # Get codes from "jstest /dev/input/js0"
 # from package "joystick"
 # Defaults to XBOX 360 controller
-A_1=1
-B_1=0
-X_1=3
+A_1=3
+B_1=1
+X_1=0
 Y_1=4
 L_1=6
 R_1=7
@@ -205,14 +205,14 @@ RIGHT_1=99
 UP_1=99
 DOWN_1=99
 #player 2 button configuration
-A_2=99
-B_2=99
-X_2=99
-Y_2=99
-L_2=99
-R_2=99
-START_2=99
-SELECT_2=99
+A_2=3
+B_2=1
+X_2=0
+Y_2=4
+L_2=6
+R_2=7
+START_2=11
+SELECT_2=10
 #Joystick axis
 JA_LR_2=0
 JA_UD_2=1

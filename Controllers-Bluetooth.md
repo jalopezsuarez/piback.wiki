@@ -5,7 +5,7 @@
 
 ```
 sudo apt-get -y install libusb-dev joystick python-pygame
-sudo apt-get install bluetooth libbluetooth3 libusb-dev
+sudo apt-get -y install bluetooth libbluetooth3 libusb-dev
 ```
 
 Enable bluetooth services and add the default user to the bluetooth group:

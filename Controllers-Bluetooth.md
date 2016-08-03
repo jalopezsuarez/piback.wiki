@@ -50,10 +50,6 @@ PS3 needs an Bluetooth USB 2.0 Dongle (with Cambridge chip) to work. So you need
 mkdir /vemu/controller
 cd /vemu/controller
 ```
-```
-wget http://www.pabr.org/sixlinux/sixpair.c
-gcc -o sixpair sixpair.c -lusb
-```
 
 #### System Setup
 

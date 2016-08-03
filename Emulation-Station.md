@@ -224,4 +224,5 @@ In EmulationStation, press Start, select UI Settings, then select the Theme Set 
 
 ```
 git clone https://github.com/RetroPie/es-theme-carbon.git
+git clone https://github.com/nolageek/simple-dark
 ```

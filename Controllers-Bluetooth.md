@@ -55,17 +55,6 @@ cd /vemu/controller
 
 Next we need to tell the PS3 controller it is meant to be connecting to the Raspberry Pi. Plug the controller into the Raspberry Pi with the USB cable and the Bluetooth dongle if you have not already. We will also restart the Raspberry Pi to ensure the Bluetooth service is running:
 
-```
-sudo reboot
-sudo ~/sixpair
-```
-
-The sixpair code should re-configure the controller to talk with the dongle, if it worked you should see something like displayed on the terminal:
-```
-Current Bluetooth master: 00:15:83:0c:bf:eb
-Setting master bd_addr to 00:15:83:0c:bf:eb
-```
-
 Now disconnect the controller from the USB cable. Next we start the Bluetooth configuration tool and set the dongle so it can be seen by the controller. Disconnect your controller from the USB port, and run the ‘bluetoothctl’ command as a regular user (you don’t need to be root for this):
 ```
 sudo bluetoothctl

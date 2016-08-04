@@ -10,37 +10,38 @@ There are a few different version of MAME (Multiple Arcade Machine Emulator) for
 apt-get install -y libsdl1.2-dev libsdl-image1.2 libsdl-image1.2-dev libsdl-mixer1.2 libsdl-mixer1.2-dev libsdl-net1.2 libsdl-net1.2-dev libsdl-ttf2.0-0 libsdl-ttf2.0-dev libfreetype6
 ```
 #### Sources / Repositories
-aa
+Proceed to create a application folder, download and install:
 ```
-wget http://sheasilverman.com/rpi/raspbian/debs/advancemame_1.2-1_armhf.deb
+sudo mkdir /vemu/advancemame
+cd /vemu/advancemame
+sudo wget http://sheasilverman.com/rpi/raspbian/pi3/advancemame_1.4-1_armhf_pi3.deb
 ```
-#### Compile / Installation
 ```
-dpkg -i advancemame_1.2-1_armhf.deb
+dpkg -i advancemame_1.4-1_armhf_pi3.deb
 ```
+#### Revemove Purge Installation
 
+To remove all files use dpkg:
+```
+dpkg --purge advancemame
+```
+```
+dpkg: warning: while removing advancemame, directory '/usr/local/bin' not empty so not removed
+dpkg: warning: while removing advancemame, directory '/usr/local/man/man1' not empty so not removed
+dpkg: warning: while removing advancemame, directory '/usr/local/share' not empty so not removed
+```
 #### Configuration / Settings
 A configuration file advmame.rc is placed in the `~/.advance/` directory. The file holds a huge list of default settings. We must edit this file to make everything work.
 ```
 cd ~/.advance/
 vi advmame.rc
 ```
-proceed to change the following settings:
-```
-device_mouse none
-misc_freeplay yes
-misc_quiet yes
-record_sound no
-record_video no
-```
 
 ##### Monitor TV Display
-
 If the Pi is connected to a HDMI TV or monitor add the following to your settings.
 ```
 device_video_clock 5 – 50 / 15.62 / 50 ; 5 – 50 / 15.73 / 60
 ```
-
 For Pi using a HDMI to VGA converter this setting worked well for me.
 ```
 device_video_clock 5 – 50 / 15.75 / 50
@@ -48,7 +49,7 @@ device_video_clock 5 – 50 / 15.75 / 50
 
 #### Data Files Location
 ```
-mkdir /vemu/mame/roms
+mkdir /vemu/roms/mame
 ```
 #### Setup Controlles
 

@@ -91,6 +91,24 @@ network={
 }
 ```
 
+#### Some Protection System Raspberry SDCard
+
+Ensure you always mount the vfat boot partition RO by setting those options in `/etc/fstab`:
+```
+proc            /proc           proc    defaults          0       0
+/dev/mmcblk0p1  /boot           vfat    defaults,ro,sync,flush          0       2
+/dev/mmcblk0p2  /               ext4    defaults,noatime  0       1
+# a swapfile is not a swap partition, no line here
+#   use  dphys-swapfile swap[on|off]  for that
+```
+
+Should you ever need an update of the boot then simply remount that partition rw first with the command below and reboot.
+```
+root@raspberrypi:/home/pi# mount | grep /dev/mmc
+/dev/mmcblk0p2 on / type ext4 (rw,noatime,data=ordered)
+/dev/mmcblk0p1 on /boot type vfat (ro,relatime,sync,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,flush,errors=remount-ro)
+```
+
 ### Other Setups
 
 #### ExtFat support
@@ -133,6 +151,16 @@ Install
 sudo cp unrar /usr/local/bin
 ```
 
+#### Setup the Internet clock sync
+
+I think this one is not needed because on new Raspbian version, the ntp daemon already do the job, but just in case:
+```
+apt-get install ntp
+```
+Configure your time zone, with rasps-config tool. then go to menu `Internationalisation Options`  then `Change Timezone` and select your time zone.
+```
+raspi-config
+```
 ## VEmu Platform Directory
 Create VEmu base directory, all the apps and routes will be in this base working directory.
 ```

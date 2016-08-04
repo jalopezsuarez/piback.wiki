@@ -25,6 +25,7 @@ Re-flashing the SD card then becomes:
 ```
 gzip -dc ~/Desktop/vemu.gz | sudo dd of=/dev/rdisk1 bs=1m
 ```
+## Rasbperry Setup ##
 
 #### Rasbperry first login User/Password
 ```
@@ -34,7 +35,6 @@ Password: raspberry
 ```
 sudo su
 ```
-## Rasbperry Setup ##
 
 #### Raspberry Pi Software Configuration Tool
 ```

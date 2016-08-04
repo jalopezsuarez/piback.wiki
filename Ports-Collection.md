@@ -1,101 +1,3 @@
-## Descent 1/2
-
-#### Dependences Libraries
-» SDL1 Simple DirectMedia Layer
-
-```
-apt-get install -y scons libphysfs1 libphysfs-dev libncurses5-dev 
-```
-
-#### Descent1 Textures
-```
-wget http://www.dxx-rebirth.com/download/dxx/res/d1xr-hires.dxa
-wget http://www.dxx-rebirth.com/download/dxx/res/d1xr-sc55-music.dxa
-```
-
-#### Descent2 Textures
-```	
-wget http://www.dxx-rebirth.com/download/dxx/res/d2xr-sc55-music.dxa
-```
-
-#### Compile / Installation
-```
-git clone https://github.com/dxx-rebirth/dxx-rebirth
-cd /vemu/dxx-rebirth
-scons raspberrypi=1
-```
-
-#### Launch Application
-Descent can't navigate the menus using the sticks or d-pad, which I find a bit strange. To fix it we build an application PiKeys witch simulate the keyboard using joystick. Disable all keyboards interaction keys from menu. Use PiKeys from PiBack to simulate keyboard using joystick (js0).
-```
-/vemu/piback/pikeys
-```
-
-Create a launch script to launch
-
-#### Data Files Location
-```
-/vemu/ports/descent1
-/vemu/ports/descent2
-```
-
-In order to play this game you need original game data.
-Unless you have original Descent CD (or shareware episode) you can get
-DRM-free version of Descent1 from Good Old Games (GOG.com) and extract game data files using "innoextract (>= 1.3)" utility.
-
-The following files are needed to be placed to "~/.d1x-rebirth":
-```
-    DESCENT.HOG
-    DESCENT.PIG
-```
-Optional multiplayer missions can be copied to "~/.d1x-rebirth/missions":
-```
-    CHAOS.HOG
-    CHAOS.MSN
-```
-
-#### Configuration file
-Copy configuration file template to game directory and customise it if necessary:
-
-```
-    mkdir ~/.d1x-rebirth ; \
-    cp /usr/share/doc/d1x-rebirth/examples/*.ini ~/.d1x-rebirth/
-```
-
-#### Addons
-The following addons can be downloaded from
-
-```
-    http://www.dxx-rebirth.com/addons/
-```
-They are to be saved to
-```
-    ~/.d1x-rebirth
-```
-
-#### High Resolution pack (recommended)
-Optional high resolution pack contains enhanced (640x480) menu and briefing images and fonts.
-```
-    mkdir ~/.d1x-rebirth ; cd ~/.d1x-rebirth ; \
-     wget --continue --timestamping http://www.dxx-rebirth.com/download/dxx/res/d1xr-hires.dxa
-```
-
-#### Soundtrack in OGG format – SC-55 Version
-
-This AddOn Pack will add a new version of the game’s original Soundtrack to DXX-Rebirth. For an authentic gaming experience, all music was recorded with the Roland Sound Canvas SC-55 MIDI Module as they were meant to be heard in the 90s.
-```
-    mkdir ~/.d1x-rebirth ; cd ~/.d1x-rebirth ; \
-    wget --continue --timestamping http://www.dxx-rebirth.com/download/dxx/res/d1xr-sc55-music.dxa
-```
-
-#### Soundtrack in OGG format – OPL3 Version
-
-This AddOn Pack will add a new version of the game’s original Soundtrack to DXX-Rebirth. For a nostalgic gaming experience, all music was recorded with the Yamaha YMF262 OPL3 Soundchip.
-```
-    mkdir ~/.d1x-rebirth ; cd ~/.d1x-rebirth ; \
-    wget --continue --timestamping http://www.dxx-rebirth.com/download/dxx/res/d1xr-opl3-music.dxa
-```
-
 ## Doom
 #### Dependences Libraries
 » SDL1 Simple DirectMedia Layer
@@ -327,4 +229,102 @@ mkdir /vemu/roms/scummvm
 ```
 cd /vemu/scummvm
 /vemu/scumm/scummvm --fullscreen --joystick 
+```
+
+## Descent 1/2
+
+#### Dependences Libraries
+» SDL1 Simple DirectMedia Layer
+
+```
+apt-get install -y scons libphysfs1 libphysfs-dev libncurses5-dev 
+```
+
+#### Descent1 Textures
+```
+wget http://www.dxx-rebirth.com/download/dxx/res/d1xr-hires.dxa
+wget http://www.dxx-rebirth.com/download/dxx/res/d1xr-sc55-music.dxa
+```
+
+#### Descent2 Textures
+```	
+wget http://www.dxx-rebirth.com/download/dxx/res/d2xr-sc55-music.dxa
+```
+
+#### Compile / Installation
+```
+git clone https://github.com/dxx-rebirth/dxx-rebirth
+cd /vemu/dxx-rebirth
+scons raspberrypi=1
+```
+
+#### Launch Application
+Descent can't navigate the menus using the sticks or d-pad, which I find a bit strange. To fix it we build an application PiKeys witch simulate the keyboard using joystick. Disable all keyboards interaction keys from menu. Use PiKeys from PiBack to simulate keyboard using joystick (js0).
+```
+/vemu/piback/pikeys
+```
+
+Create a launch script to launch
+
+#### Data Files Location
+```
+/vemu/ports/descent1
+/vemu/ports/descent2
+```
+
+In order to play this game you need original game data.
+Unless you have original Descent CD (or shareware episode) you can get
+DRM-free version of Descent1 from Good Old Games (GOG.com) and extract game data files using "innoextract (>= 1.3)" utility.
+
+The following files are needed to be placed to "~/.d1x-rebirth":
+```
+    DESCENT.HOG
+    DESCENT.PIG
+```
+Optional multiplayer missions can be copied to "~/.d1x-rebirth/missions":
+```
+    CHAOS.HOG
+    CHAOS.MSN
+```
+
+#### Configuration file
+Copy configuration file template to game directory and customise it if necessary:
+
+```
+    mkdir ~/.d1x-rebirth ; \
+    cp /usr/share/doc/d1x-rebirth/examples/*.ini ~/.d1x-rebirth/
+```
+
+#### Addons
+The following addons can be downloaded from
+
+```
+    http://www.dxx-rebirth.com/addons/
+```
+They are to be saved to
+```
+    ~/.d1x-rebirth
+```
+
+#### High Resolution pack (recommended)
+Optional high resolution pack contains enhanced (640x480) menu and briefing images and fonts.
+```
+    mkdir ~/.d1x-rebirth ; cd ~/.d1x-rebirth ; \
+     wget --continue --timestamping http://www.dxx-rebirth.com/download/dxx/res/d1xr-hires.dxa
+```
+
+#### Soundtrack in OGG format – SC-55 Version
+
+This AddOn Pack will add a new version of the game’s original Soundtrack to DXX-Rebirth. For an authentic gaming experience, all music was recorded with the Roland Sound Canvas SC-55 MIDI Module as they were meant to be heard in the 90s.
+```
+    mkdir ~/.d1x-rebirth ; cd ~/.d1x-rebirth ; \
+    wget --continue --timestamping http://www.dxx-rebirth.com/download/dxx/res/d1xr-sc55-music.dxa
+```
+
+#### Soundtrack in OGG format – OPL3 Version
+
+This AddOn Pack will add a new version of the game’s original Soundtrack to DXX-Rebirth. For a nostalgic gaming experience, all music was recorded with the Yamaha YMF262 OPL3 Soundchip.
+```
+    mkdir ~/.d1x-rebirth ; cd ~/.d1x-rebirth ; \
+    wget --continue --timestamping http://www.dxx-rebirth.com/download/dxx/res/d1xr-opl3-music.dxa
 ```

@@ -223,6 +223,8 @@ You should use `/home/pi/.emulationstation/themes`. You may need to create the f
 In EmulationStation, press Start, select UI Settings, then select the Theme Set you installed. Select Back and the new theme should load.
 
 ```
-git clone https://github.com/RetroPie/es-theme-carbon.git
-git clone https://github.com/nolageek/simple-dark
+pi@raspberrypi:~/.emulationstation/themes $
+git clone https://github.com/RetroPie/es-theme-simple simple
+git clone https://github.com/RetroPie/es-theme-carbon.git carbon
+git clone https://github.com/nolageek/simple-dark simple-dark
 ```

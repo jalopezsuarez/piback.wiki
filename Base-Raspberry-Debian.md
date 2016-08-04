@@ -1,9 +1,29 @@
 ## Rasbperry Debian (Miniban-Jessy)
-Build SDCard image system using MacOS.
+#### Build SDCard image system using MacOS.
 ```
 diskutil list
 diskutil umountDisk /dev/disk2
 sudo dd bs=1m if=2016-05-27-raspbian-jessie-lite.img of=/dev/disk2
+```
+
+##### Clone SDCard Raspberry System
+This will give you a list of the disks and volumes inside or connected to your computer. The Pi SD card will contain a Linux partition under TYPE NAME:
+```
+diskutil list
+```
+Now you’re ready to duplicate the SD card, saving it as a disk image file on your hard drive:
+```
+sudo dd if=/dev/rdisk1 of=~/Desktop/vemu.img bs=1m
+```
+##### Flashing / Recovery with GZIP
+
+You can compress it afterwards by right-clicking and selecting Compress “pi.img”, but it’s more efficient to compress the file as you go. To do this, you use the Unix ‘pipe’ symbol, | , to route the output of dd not to a file but to the gzip utility:
+```
+sudo dd if=/dev/rdisk1 bs=1m | gzip > ~/Desktop/pi.gz
+```
+Re-flashing the SD card then becomes:
+```
+gzip -dc ~/Desktop/vemu.gz | sudo dd of=/dev/rdisk1 bs=1m
 ```
 
 #### Rasbperry first login User/Password

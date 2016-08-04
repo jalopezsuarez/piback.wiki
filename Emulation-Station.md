@@ -179,7 +179,7 @@ All systems must be contained within the <systemList> tag.-->
       <fullname>ScummVM</fullname>
       <path>/vemu/scummvm/systems</path>
       <extension>.scm .SCM</extension>
-      <command>/vemu/scummvm/scummvm --joystick -f -p/vemu/roms/scummvm/%BASENAME% %BASENAME%</command>
+      <command>/vemu/scummvm/scummvm --joystick -f -p/vemu/scummvm/systems/%BASENAME% %BASENAME%</command>
       <platform>pc</platform>
       <theme>scummvm</theme>
    </system>

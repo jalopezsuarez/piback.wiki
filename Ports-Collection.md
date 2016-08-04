@@ -18,15 +18,14 @@ cd /vemu/zdoom
 cmake -DCMAKE_BUILD_TYPE=Release
 make -j4
 ```
-#### Data Files Location
+#### Startup Script
 ```
-mkdir /usr/share/doom
-cd /usr/share/doom
+#!/bin/bash
+/vemu/zdoom/zdoom -iwad /vemu/ports/doom/doom.wad
 ```
 ```
-wget http://ftp.floorchan.org/wads/prboom-plus.wad
-adding /usr/share/doom/doom.wad
-adding /usr/share/doom/prboom-plus.wad
+#!/bin/bash
+/vemu/zdoom/zdoom -iwad /vemu/ports/doom2/doom2.wad
 ```
 #### Launch Application
 ```

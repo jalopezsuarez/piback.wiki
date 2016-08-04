@@ -53,6 +53,12 @@ mkdir /vemu/roms/mame
 ```
 #### Setup Controlles
 
+For advmame I had to change a setting in the advmame.rc to help mame recognize the y-axis. Once set up the gamepad has worked with almost everything I have installed (`~/.advance/advmame.rc`)
+
+```
+device_joystick raw
+```
+
 Configure HDMI TV and 8Bitdo SF30 controllers stored in configuration file `~/.advance/advmame.rc`
 
 ```

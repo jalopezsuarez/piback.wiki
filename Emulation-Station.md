@@ -68,83 +68,51 @@ Script that runs on startup. Add the follow to the end of the file `/home/pi/.pr
 
 #### EmulationStation Input Confguration
 
-##### Keyboard Configuration
-
-```
-<?xml version="1.0"?>
-<inputList>
-	<inputConfig type="keyboard" deviceName="Keyboard" deviceGUID="-1">
-		<input name="a" type="key" id="13" value="1" />
-		<input name="b" type="key" id="27" value="1" />
-		<input name="down" type="key" id="1073741905" value="1" />
-		<input name="left" type="key" id="1073741904" value="1" />
-		<input name="pagedown" type="key" id="1073741902" value="1" />
-		<input name="pageup" type="key" id="1073741899" value="1" />
-		<input name="right" type="key" id="1073741903" value="1" />
-		<input name="select" type="key" id="9" value="1" />
-		<input name="start" type="key" id="32" value="1" />
-		<input name="up" type="key" id="1073741906" value="1" />
-	</inputConfig>
-	<inputConfig type="joystick" deviceName="8Bitdo SFC30 GamePad Joystick" deviceGUID="05000000102800000900000000010000">
-		<input name="a" type="button" id="1" value="1" />
-		<input name="b" type="button" id="4" value="1" />
-		<input name="down" type="axis" id="1" value="1" />
-		<input name="left" type="axis" id="0" value="-1" />
-		<input name="pagedown" type="button" id="7" value="1" />
-		<input name="pageup" type="button" id="6" value="1" />
-		<input name="right" type="axis" id="0" value="1" />
-		<input name="select" type="button" id="10" value="1" />
-		<input name="start" type="button" id="11" value="1" />
-		<input name="up" type="axis" id="1" value="-1" />
-	</inputConfig>
-	<inputConfig type="joystick" deviceName="PLAYSTATION(R)3 Controller" deviceGUID="050000004c0500006802000000010000">
-		<input name="left" type="button" id="7" value="1" />
-		<input name="right" type="button" id="5" value="1" />
-		<input name="up" type="button" id="4" value="1" />
-		<input name="down" type="button" id="6" value="-1" />
-		<input name="select" type="button" id="0" value="-1" />
-		<input name="start" type="button" id="3" value="1" />
-		<input name="a" type="button" id="14" value="1" />
-		<input name="b" type="button" id="15" value="-1" />
-		<input name="pagedown" type="button" id="13" value="-1" />
-		<input name="pageup" type="button" id="12" value="1" />
-	</inputConfig>
-</inputList>
-```
-
-##### PS3 Controller EmulationStation
+##### Controllers Inputs Configuration
 
 Sample file configuration controls for PS3 controller from `~/.emulationstation/es_input.cfg`
 ```
-<inputConfig type="joystick" deviceName="Sony Computer Entertainment Wireless Controller" deviceGUID="050000004c0500006802000000010000">
-	<input name="left" type="button" id="7" value="1" />
-	<input name="right" type="button" id="5" value="1" />
-	<input name="up" type="button" id="4" value="1" />
-	<input name="down" type="button" id="6" value="-1" />
-	<input name="select" type="button" id="0" value="-1" />
-	<input name="start" type="button" id="3" value="1" />
-	<input name="a" type="button" id="14" value="1" />
-	<input name="b" type="button" id="15" value="-1" />
-	<input name="pagedown" type="button" id="13" value="-1" />
-	<input name="pageup" type="button" id="12" value="1" />
-</inputConfig>
+<?xml version="1.0"?>
+<inputList>
+        <inputConfig type="keyboard" deviceName="Keyboard" deviceGUID="-1">
+                <input name="a" type="key" id="13" value="1" />
+                <input name="b" type="key" id="27" value="1" />
+                <input name="down" type="key" id="1073741905" value="1" />
+                <input name="left" type="key" id="1073741904" value="1" />
+                <input name="pagedown" type="key" id="1073741902" value="1" />
+                <input name="pageup" type="key" id="1073741899" value="1" />
+                <input name="right" type="key" id="1073741903" value="1" />
+                <input name="select" type="key" id="9" value="1" />
+                <input name="start" type="key" id="32" value="1" />
+                <input name="up" type="key" id="1073741906" value="1" />
+        </inputConfig>
+        <inputConfig type="joystick" deviceName="8Bitdo SFC30 GamePad Joystick" deviceGUID="05000000102800000900000000010000">
+                <input name="a" type="button" id="0" value="1" />
+                <input name="b" type="button" id="1" value="1" />
+                <input name="down" type="axis" id="1" value="1" />
+                <input name="left" type="axis" id="0" value="-1" />
+                <input name="pagedown" type="button" id="7" value="1" />
+                <input name="pageup" type="button" id="6" value="1" />
+                <input name="right" type="axis" id="0" value="1" />
+                <input name="select" type="button" id="10" value="1" />
+                <input name="start" type="button" id="11" value="1" />
+                <input name="up" type="axis" id="1" value="-1" />
+        </inputConfig>
+        <inputConfig type="joystick" deviceName="PLAYSTATION(R)3 Controller" deviceGUID="050000004c0500006802000000010000">
+                <input name="left" type="button" id="13" value="1" />
+                <input name="right" type="button" id="14" value="1" />
+                <input name="up" type="button" id="4" value="1" />
+                <input name="down" type="button" id="6" value="-1" />
+                <input name="select" type="button" id="0" value="-1" />
+                <input name="start" type="button" id="3" value="1" />
+                <input name="a" type="button" id="14" value="1" />
+                <input name="b" type="button" id="15" value="-1" />
+                <input name="pagedown" type="button" id="13" value="-1" />
+                <input name="pageup" type="button" id="12" value="1" />
+        </inputConfig>
+</inputList>
 ```
 
-##### NES30 8Bitdo Gampead Joystick
-```
-<inputConfig type="joystick" deviceName="8Bitdo NES30 GamePad Joystick" deviceGUID="05000000202800000900000000010000">
-	<input name="a" type="button" id="1" value="1" />
-	<input name="b" type="button" id="4" value="1" />
-	<input name="down" type="axis" id="1" value="1" />
-	<input name="left" type="axis" id="0" value="-1" />
-	<input name="pagedown" type="button" id="7" value="1" />
-	<input name="pageup" type="button" id="6" value="1" />
-	<input name="right" type="axis" id="0" value="1" />
-	<input name="select" type="button" id="10" value="1" />
-	<input name="start" type="button" id="11" value="1" />
-	<input name="up" type="axis" id="1" value="-1" />
-</inputConfig>
-```
 #### Data Files Location
 Sample file configuration systems emulator definitions `~/.emulationstation/es_systems.cfg`
 ```
@@ -200,7 +168,7 @@ All systems must be contained within the <systemList> tag.-->
    <system>
       <name>ports</name>
       <fullname>Ports</fullname>
-      <path>/vemu/roms/ports</path>
+      <path>/vemu/ports/systems</path>
       <extension>.sh .SH</extension>
       <command>%ROM%</command>
       <platform>pc</platform>
@@ -209,7 +177,7 @@ All systems must be contained within the <systemList> tag.-->
    <system>
       <name>scummvm</name>
       <fullname>ScummVM</fullname>
-      <path>/vemu/roms/scummvm</path>
+      <path>/vemu/scummvm/systems</path>
       <extension>.scm .SCM</extension>
       <command>/vemu/scummvm/scummvm --joystick -f -p/vemu/roms/scummvm/%BASENAME% %BASENAME%</command>
       <platform>pc</platform>

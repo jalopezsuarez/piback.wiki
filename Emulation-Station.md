@@ -99,16 +99,16 @@ Sample file configuration controls for PS3 controller from `~/.emulationstation/
                 <input name="up" type="axis" id="1" value="-1" />
         </inputConfig>
         <inputConfig type="joystick" deviceName="PLAYSTATION(R)3 Controller" deviceGUID="050000004c0500006802000000010000">
-                <input name="left" type="button" id="13" value="1" />
-                <input name="right" type="button" id="14" value="1" />
-                <input name="up" type="button" id="4" value="1" />
-                <input name="down" type="button" id="6" value="-1" />
-                <input name="select" type="button" id="0" value="-1" />
+                <input name="a" type="button" id="13" value="1" />
+                <input name="b" type="button" id="14" value="1" />
+                <input name="down" type="button" id="6" value="1" />
+                <input name="left" type="button" id="7" value="1" />
+                <input name="pagedown" type="button" id="10" value="1" />
+                <input name="pageup" type="button" id="11" value="1" />
+                <input name="right" type="button" id="5" value="1" />
+                <input name="select" type="button" id="0" value="1" />
                 <input name="start" type="button" id="3" value="1" />
-                <input name="a" type="button" id="14" value="1" />
-                <input name="b" type="button" id="15" value="-1" />
-                <input name="pagedown" type="button" id="13" value="-1" />
-                <input name="pageup" type="button" id="12" value="1" />
+                <input name="up" type="button" id="4" value="1" />
         </inputConfig>
 </inputList>
 ```

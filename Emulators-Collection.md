@@ -141,10 +141,10 @@ For CPSII the only game works is of SFIII NOCD version. NOCD version of that is 
 [Joystick]
 # Get codes from "jstest /dev/input/js0"
 # from package "joystick"
-A_1=3
-B_1=1
-X_1=0
-Y_1=4
+A_1=4
+B_1=0
+X_1=1
+Y_1=3
 L_1=6
 R_1=7
 START_1=11
@@ -153,10 +153,10 @@ SELECT_1=10
 JA_LR=0
 JA_UD=1
 #player 2 button configuration
-A_2=3
-B_2=1
-X_2=0
-Y_2=4
+A_2=4
+B_2=0
+X_2=1
+Y_2=3
 L_2=6
 R_2=7
 START_2=11

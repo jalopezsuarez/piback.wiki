@@ -148,22 +148,31 @@ All systems must be contained within the <systemList> tag.-->
       <theme>nes</theme>
    </system>
    <system>
-      <name>sms</name>
-      <fullname>Sega Master System / Mark III</fullname>
-      <path>/vemu/roms/sms</path>
-      <extension>.sms .SMS</extension>
-      <command>/vemu/picodrive/PicoDrive_rpi2 %ROM%</command>
-      <platform>mastersystem</platform>
-      <theme>mastersystem</theme>
-   </system>
-   <system>
       <name>genesis</name>
       <fullname>Sega Mega Drive / Genesis</fullname>
       <path>/vemu/roms/genesis</path>
       <extension>.smd .SMD .bin .BIN .gen .GEN .md .MD .zip .ZIP</extension>
-      <command>/vemu/picodrive/PicoDrive_rpi2 %ROM%</command>
+      <command>/vemu/picodrive/PicoDrive %ROM%</command>
       <platform>genesis,megadrive</platform>
       <theme>megadrive</theme>
+   </system>
+   <system>
+      <name>sms</name>
+      <fullname>Sega Master System / Mark III</fullname>
+      <path>/vemu/roms/sms</path>
+      <extension>.sms .SMS</extension>
+      <command>/vemu/picodrive/PicoDrive %ROM%</command>
+      <platform>mastersystem</platform>
+      <theme>mastersystem</theme>
+   </system>
+   <system>
+      <name>cps</name>
+      <fullname>Capcom CPS</fullname>
+      <path>/vemu/roms/cps</path>
+      <extension>.zip .ZIP</extension>
+      <command>/vemu/pifba/fba2x %ROM%</command>
+      <platform>arcade</platform>
+      <theme>cps</theme>
    </system>
    <system>
       <name>ports</name>

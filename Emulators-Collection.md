@@ -128,6 +128,7 @@ And when it's all good was a bit fba2x pretty:
 cd /vemu/pifba
 mkdir /vemu/pifba/.obj
 ```
+```
 make -f Makefile.PiCPS3 -j4
 ```
 #### CPSIII

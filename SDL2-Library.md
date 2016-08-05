@@ -15,10 +15,7 @@ git clone https://github.com/RetroPie/SDL-mirror
 ```
 #### Compile SDL2:
 ```
-./configure \ 
-    --disable-video-opengl --without-x --disable-video-x11 \ 
-    --enable-sdl-dlopen --enable-video-opengles \
-    --host=arm-raspberry-linux-gnueabihf
+./configure --disable-video-opengl --without-x --disable-video-x11 --enable-sdl-dlopen --enable-video-opengles --host=arm-raspberry-linux-gnueabihf
 make -j 4
 make install
 ```

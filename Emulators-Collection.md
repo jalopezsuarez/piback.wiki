@@ -135,6 +135,37 @@ make -f Makefile.PiCPS3 -j4
 
 For CPSII the only game works is of SFIII NOCD version. NOCD version of that is that when you unzip -l made you must have the following file `sfiii3_japan_nocd.29f400.u2`
 
+#### Setup Joystick
+
+```
+[Joystick]
+# Get codes from "jstest /dev/input/js0"
+# from package "joystick"
+A_1=3
+B_1=1
+X_1=0
+Y_1=4
+L_1=6
+R_1=7
+START_1=11
+SELECT_1=10
+#Joystick axis
+JA_LR=0
+JA_UD=1
+#player 2 button configuration
+A_2=3
+B_2=1
+X_2=0
+Y_2=4
+L_2=6
+R_2=7
+START_2=11
+SELECT_2=10
+#Joystick axis
+JA_LR_2=0
+JA_UD_2=1
+```
+
 ## Nintendo Entertaiment System (NES)
 
 Fceux Nintendo Famicom/NES. Ported an optimised version of Fceux. All criteria considered it is currently the best emulator for the system on the Raspberry Pi. 

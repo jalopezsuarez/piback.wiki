@@ -116,6 +116,22 @@ input_map[p2_button9]
 input_map[p2_button10]
 ```
 
+## Capcom Play System I/II/III
+
+#### Sources / Repositories
+
+```
+git clone https://github.com/barrybarryk/pifba
+```
+And when it's all good was a bit fba2x pretty:
+```
+cd pifba
+make -f Makefile.PiCPS3 -j4
+```
+#### CPSIII
+
+For CPSII the only game works is of SFIII NOCD version. NOCD version of that is that when you unzip -l made you must have the following file `sfiii3_japan_nocd.29f400.u2`
+
 ## Nintendo Entertaiment System (NES)
 
 Fceux Nintendo Famicom/NES. Ported an optimised version of Fceux. All criteria considered it is currently the best emulator for the system on the Raspberry Pi. 

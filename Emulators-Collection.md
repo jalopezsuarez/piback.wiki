@@ -118,6 +118,8 @@ input_map[p2_button10]
 
 ## Capcom Play System I/II/III
 
+This emulator Final Burn Alpha adapted to compile and run in Raspberry Pi2/Pi3 works with ROMS Mame 0.130 (ROMSET).
+
 #### Dependencies
 
 ```
@@ -140,6 +142,41 @@ make -f Makefile.PiCPS3 -j4
 #### CPSIII
 
 For CPSII the only game works is of SFIII NOCD version. NOCD version of that is that when you unzip -l made you must have the following file `sfiii3_japan_nocd.29f400.u2`
+
+Edit file `burn/driverlist.h` and add:
+
+```
+DRV             BurnDrvSfiii;
+DRV             BurnDrvSfiiin;
+DRV             BurnDrvSfiii2;
+DRV             BurnDrvSfiii2n;
+DRV             BurnDrvSfiii3;
+DRV             BurnDrvSfiii3n;
+ 
+DRV             BurnDrvJojo;
+DRV             BurnDrvJojon;
+DRV             BurnDrvJojoba;
+DRV             BurnDrvJojoban;
+DRV             BurnDrvJojobane;
+DRV             BurnDrvRedearth;
+DRV             BurnDrvRedeartn;
+DRV             BurnDrvWarzard;
+
+        &BurnDrvSfiii,				// Street Fighter III: New Generation (Japan 970204)
+        &BurnDrvSfiiin,				// Street Fighter III: New Generation (Asia 970204, NO CD)
+        &BurnDrvSfiii2,				// Street Fighter III 2nd Impact: Giant Attack (Japan 970930)
+        &BurnDrvSfiii2n,			// Street Fighter III 2nd Impact: Giant Attack (Asia 970930, NO CD)
+        &BurnDrvSfiii3,				// Street Fighter III 3rd Strike: Fight for the Future (USA 990512)
+        &BurnDrvSfiii3n,			// Street Fighter III 3rd Strike: Fight for the Future (Japan 990512, NO CD)
+        &BurnDrvJojo,
+        &BurnDrvJojon,
+        &BurnDrvJojoba,
+        &BurnDrvJojoban,
+        &BurnDrvJojobane,
+        &BurnDrvRedearth,
+        &BurnDrvRedeartn,
+        &BurnDrvWarzard,
+```
 
 #### Setup Joystick
 

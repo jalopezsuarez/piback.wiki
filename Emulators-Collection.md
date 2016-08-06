@@ -118,6 +118,12 @@ input_map[p2_button10]
 
 ## Capcom Play System I/II/III
 
+#### Dependencies
+
+```
+sudo apt-get install  -y build-essential libfreeimage-dev libopenal-dev  libsndfile-dev libudev-dev libasound2-dev libjpeg-dev libtiff5-dev libwebp-dev automake git libsdl1.2-dev gcc-4.8 g++-4.8
+```
+
 #### Sources / Repositories
 
 ```

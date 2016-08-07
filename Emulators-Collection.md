@@ -396,37 +396,7 @@ Make an appropriately named folder (I called mine dgenroms) and put any ROMS you
 #### Data Files Location
 ```
 mkdir /vemu/roms/genesis
-```
-```
 mkdir /vemu/roms/sms
-```
-
-#### Controller Setup (8Bitdo SFC30 SNES)
-
-```
-binddev = sdl:8Bitdo SFC30 GamePad Joystick
-bind backspace = Fast forward
-bind escape = Enter Menu
-bind \xA0 = player1 A
-bind \xA1 = player1 B
-bind \xA3 = player1 X
-bind \xA4 = player1 Y
-bind \xA6 = player1 C
-bind \xA7 = player1 Z
-bind \xAA = player1 MODE
-bind \xAB = player1 START
-bind up = player1 UP
-bind down = player1 DOWN
-bind right = player1 RIGHT
-bind left = player1 LEFT
-bind f1 = Save State
-bind f2 = Load State
-bind f3 = Prev Save Slot
-bind f4 = Next Save Slot
-bind f5 = Switch Renderer
-bind f6 = Pico Prev page
-bind f7 = Pico Next page
-bind f8 = Pico Switch input
 ```
 
 #### Controller Setup (8Bitdo SFC30 SNES)
@@ -435,13 +405,13 @@ binddev = sdl:8Bitdo SFC30 GamePad Joystick
 bind backspace = Fast forward
 bind return = player1 START
 bind escape = Enter Menu
+bind \xA0 = player1 X
+bind \xA1 = player1 C
 bind \xA3 = player1 A
 bind \xA4 = player1 B
-bind \xA0 = player1 X
 bind \xA6 = player1 Y
-bind \xA1 = player1 C
 bind \xA7 = player1 Z
-bind \xAA = player1 MODE
+bind \xAA = enter Menu
 bind \xAB = player1 START
 bind up = player1 UP
 bind down = player1 DOWN
@@ -457,15 +427,15 @@ bind f7 = Pico Next page
 bind f8 = Pico Switch input
 binddev = sdl:8Bitdo SFC30 GamePad Joystick [1]
 bind backspace = Fast forward
-bind return = player1 START
+bind return = player2 START
 bind escape = Enter Menu
+bind \xA0 = player2 X
+bind \xA1 = player2 C
 bind \xA3 = player2 A
 bind \xA4 = player2 B
-bind \xA0 = player2 X
 bind \xA6 = player2 Y
-bind \xA1 = player2 C
 bind \xA7 = player2 Z
-bind \xAA = player2 MODE
+bind \xAA = Enter Menu
 bind \xAB = player2 START
 bind up = player2 UP
 bind down = player2 DOWN

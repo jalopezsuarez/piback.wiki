@@ -37,6 +37,24 @@ cd ~/.advance/
 vi advmame.rc
 ```
 
+##### Default Settings
+
+display_color bgr16
+misc_smp yes
+ui_translucency 1
+
+##### Improve Save/Load State from Remote Controller
+
+Use the START+X to save state from 8Bitdo Controller, mapping to coin4 key (usually unused) and creating an script to save sate on slot 1.
+Use START+Y to load state from 8Bitdo Controller, mapping to start4 key (usually unused) and creating an script to load state form slot 1.
+
+input_map[coin4] joystick_button[0,3] joystick_button[0,11]
+input_map[start4] joystick_button[0,4] joystick_button[0,11]
+
+script_coin4 simulate_event(ui_save_state,100); delay(200); simulate_key(key_1,100);
+script_start4 simulate_event(ui_load_state,100); delay(200); simulate_key(key_1,100);
+
+
 ##### Monitor TV Display
 If the Pi is connected to a HDMI TV or monitor add the following to your settings.
 ```

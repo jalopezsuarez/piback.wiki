@@ -63,7 +63,7 @@ Script that runs on startup. Add the follow to the end of the file `/home/pi/.pr
 ```
 [ -n "${SSH_CONNECTION}" ] || /vemu/piback/piscan
 [ -n "${SSH_CONNECTION}" ] || nohup /vemu/piback/piback --ini /vemu/piback/piback.ini >/dev/null 2>&1 &
-[ -n "${SSH_CONNECTION}" ] || emulationstation > /dev/null 2>&1
+[ -n "${SSH_CONNECTION}" ] || emulationstation --no-exit > /dev/null 2>&1
 ```
 
 #### EmulationStation Input Confguration

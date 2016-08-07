@@ -41,6 +41,7 @@ vi advmame.rc
 Set this defaults for all games:
 
 ```
+device_joystick raw
 display_color bgr16
 misc_smp yes
 ui_translucency 1

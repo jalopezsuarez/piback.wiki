@@ -46,6 +46,10 @@ display_color bgr16
 misc_smp yes
 ui_translucency 1
 ```
+```
+dir_rom /home/pi/.advance/rom:/usr/local/share/advance/rom:/vemu/roms/mame
+```
+
 ##### Improve Save/Load State from Remote Controller
 
 Use the START+X to save state from 8Bitdo Controller, mapping to coin4 key (usually unused) and creating an script to save sate on slot 1.

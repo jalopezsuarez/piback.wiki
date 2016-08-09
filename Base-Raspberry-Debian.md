@@ -109,6 +109,39 @@ root@raspberrypi:/home/pi# mount | grep /dev/mmc
 /dev/mmcblk0p1 on /boot type vfat (ro,relatime,sync,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,flush,errors=remount-ro)
 ```
 
+### SAMBA (Share ROMS Directory as Network Shared Folder using Windows SMB standard)
+Install Samba Raspberry Pi (Debian Jessie / Raspberry Pi3)
+```
+sudo apt-get install samba samba-common-bin
+```
+Look at /etc/samba/smb.conf
+```
+sudo vi /etc/samba/smb.conf
+```
+Modify Samba configuration. 
+```
+netbios name = vemu
+workgroup = WORKGROUP
+wins support = yes
+usershare allow guests = no
+```
+Enable write to roms directories.
+```
+[roms]
+comment=roms
+path=/vemu/roms
+browseable=yes
+writeable=yes
+create mask=0775
+directory mask=0775
+only guest=no
+```
+
+Set samba password for the default pi user.
+```
+sudo smbpasswd -a pi
+```
+
 ### Other Setups
 
 #### ExtFat support

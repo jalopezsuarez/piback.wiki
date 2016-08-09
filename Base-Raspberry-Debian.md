@@ -114,9 +114,11 @@ Change default hostname from `raspberrypi` to `vemu` to identify on network.
 
 ```
 sudo vi /etc/hostname
+vemu
 ```
 ```
-127.0.0.1 vemu
+sudo vi /etc/hosts
+127.0.1.1       raspberrypi
 ```
 
 ### SAMBA 

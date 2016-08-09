@@ -120,7 +120,7 @@ Look at /etc/samba/smb.conf
 sudo vi /etc/samba/smb.conf
 ```
 
-Modify Samba configuration. 
+Modify Samba configuration adding this options to default settings:
 ```
 netbios name = vemu
 workgroup = WORKGROUP
@@ -128,7 +128,7 @@ wins support = yes
 usershare allow guests = no
 ```
 
-Enable write to roms directories.
+Enable write to rooms directories on share directories:
 ```
 [roms]
 comment=roms
@@ -140,7 +140,7 @@ directory mask=0775
 only guest=no
 ```
 
-Set samba password for the default pi user.
+Set samba password for the default pi user (usually use default pi password on system/ssh `raspberry`):
 ```
 sudo smbpasswd -a pi
 ```

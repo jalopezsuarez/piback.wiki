@@ -115,6 +115,9 @@ Change default hostname from `raspberrypi` to `vemu` to identify on network.
 ```
 sudo vi /etc/hostname
 ```
+```
+127.0.0.1 vemu
+```
 
 ### SAMBA 
 Share ROMS Directory as Network Shared Folder using Windows SMB standard. Install Samba Raspberry Pi (Debian Jessie / Raspberry Pi3):

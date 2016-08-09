@@ -109,6 +109,13 @@ root@raspberrypi:/home/pi# mount | grep /dev/mmc
 /dev/mmcblk0p1 on /boot type vfat (ro,relatime,sync,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,flush,errors=remount-ro)
 ```
 
+### Hostname
+Change default hostname from `raspberrypi` to `vemu` to identify on network.
+
+```
+sudo vi /etc/hostname
+```
+
 ### SAMBA 
 Share ROMS Directory as Network Shared Folder using Windows SMB standard. Install Samba Raspberry Pi (Debian Jessie / Raspberry Pi3):
 ```

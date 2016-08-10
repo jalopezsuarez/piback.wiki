@@ -198,7 +198,5 @@ In EmulationStation, press Start, select UI Settings, then select the Theme Set 
 
 ```
 pi@raspberrypi:~/.emulationstation/themes $
-git clone https://github.com/RetroPie/es-theme-simple simple
 git clone https://github.com/RetroPie/es-theme-carbon.git carbon
-git clone https://github.com/nolageek/simple-dark simple-dark
 ```

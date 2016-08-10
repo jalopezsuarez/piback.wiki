@@ -32,10 +32,7 @@ git checkout unstable
 cmake -DCMAKE_CXX_COMPILER=g++-4.8 -DFREETYPE_INCLUDE_DIRS=/usr/include/freetype2/
 make
 ```
-Install to n to `/usr/local/bin/emulationstation`, you can do:
-```
-make install
-```
+
 #### Reset GPU RAM to normal values and reboot
 Reset GPU RAM to normal values and reboot
 ```

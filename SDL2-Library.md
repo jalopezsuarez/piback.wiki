@@ -67,7 +67,6 @@ make install
 ```
 wget http://www.libsdl.org/projects/SDL_ttf/release/SDL2_ttf-2.0.12.tar.gz
 tar zxvf SDL2_ttf-2.0.12.tar.gz 
-cd SDL2_ttf-2.0.12
 cd /arcade/libsdl2/SDL2_ttf-2.0.12
 ./autogen.sh 
 ./configure

@@ -1,4 +1,4 @@
-## MAME 0.106 (AdvMAME / Advanced MAME 1.4)
+## MAME 0.106 (AdvanceMAME 1.4 RaspberryPi3)
 
 There are a few different version of MAME (Multiple Arcade Machine Emulator) for Raspberry Pi. This release 2006 MAME 0.160 ROMSet (AdvMAME 1.4) performs better with the Raspberry Pi limited resources.
 

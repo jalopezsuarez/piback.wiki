@@ -92,7 +92,6 @@ network={
 ```
 
 #### Some Protection System Raspberry SDCard
-
 Ensure you always mount the vfat boot partition RO by setting those options in `/etc/fstab`:
 ```
 proc            /proc           proc    defaults          0       0
@@ -158,7 +157,6 @@ sudo smbpasswd -a pi
 ```
 
 ### Other Setups
-
 #### ExtFat support
 ```
  apt-get install -y exfat-fuse
@@ -176,7 +174,6 @@ find . -depth -exec rename 's/(.*)\/([^\/]*)/$1\/\L$2/' {} \;
 ```
 
 #### Unrar Descrompressor
-
 Getting rar and unrar working on Raspbian.
 ```
 mkdir /arcade/unrar
@@ -200,7 +197,6 @@ sudo cp unrar /usr/local/bin
 ```
 
 #### Setup the Internet clock sync
-
 I think this one is not needed because on new Raspbian version, the ntp daemon already do the job, but just in case:
 ```
 apt-get install ntp

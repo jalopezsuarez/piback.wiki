@@ -13,7 +13,7 @@ diskutil list
 ```
 Now you’re ready to duplicate the SD card, saving it as a disk image file on your hard drive:
 ```
-sudo dd if=/dev/rdisk1 of=~/Desktop/vemu.img bs=1m
+sudo dd if=/dev/rdisk1 of=~/Desktop/arcade.img bs=1m
 ```
 ##### Flashing / Recovery with GZIP
 
@@ -23,7 +23,7 @@ sudo dd if=/dev/rdisk1 bs=1m | gzip > ~/Desktop/pi.gz
 ```
 Re-flashing the SD card then becomes:
 ```
-gzip -dc ~/Desktop/vemu.gz | sudo dd of=/dev/rdisk1 bs=1m
+gzip -dc ~/Desktop/arcade.gz | sudo dd of=/dev/rdisk1 bs=1m
 ```
 ## Rasbperry Setup ##
 
@@ -110,11 +110,11 @@ root@raspberrypi:/home/pi# mount | grep /dev/mmc
 ```
 
 ### Hostname
-Change default hostname from `raspberrypi` to `vemu` to identify on network.
+Change default hostname from `raspberrypi` to `arcade` to identify on network.
 
 ```
 sudo vi /etc/hostname
-vemu
+arcade
 ```
 ```
 sudo vi /etc/hosts
@@ -134,7 +134,7 @@ sudo vi /etc/samba/smb.conf
 
 Modify Samba configuration adding this options to default settings:
 ```
-netbios name = vemu
+netbios name = arcade
 workgroup = WORKGROUP
 wins support = yes
 usershare allow guests = no
@@ -144,7 +144,7 @@ Enable write to rooms directories on share directories:
 ```
 [roms]
 comment=roms
-path=/vemu/roms
+path=/arcade/roms
 browseable=yes
 writeable=yes
 create mask=0775
@@ -179,8 +179,8 @@ find . -depth -exec rename 's/(.*)\/([^\/]*)/$1\/\L$2/' {} \;
 
 Getting rar and unrar working on Raspbian.
 ```
-mkdir /vemu/unrar
-cd /vemu/unrar
+mkdir /arcade/unrar
+cd /arcade/unrar
 ```
 
 Download and unpack:
@@ -191,7 +191,7 @@ tar -xvf unrarsrc-4.2.4.tar
 ```
 Compile
 ```
-cd /vemu/unrar/unrar
+cd /arcade/unrar/unrar
 make -f makefile.unix
 ```
 Install
@@ -209,10 +209,10 @@ Configure your time zone, with rasps-config tool. then go to menu `International
 ```
 raspi-config
 ```
-## VEmu Platform Directory
-Create VEmu base directory, all the apps and routes will be in this base working directory.
+## arcade Platform Directory
+Create arcade base directory, all the apps and routes will be in this base working directory.
 ```
-mkdir /vemu
+mkdir /arcade
 ```
 
 ## Debian Essentials Dependences

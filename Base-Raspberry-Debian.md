@@ -205,8 +205,8 @@ Configure your time zone, with rasps-config tool. then go to menu `International
 ```
 raspi-config
 ```
-## arcade Platform Directory
-Create arcade base directory, all the apps and routes will be in this base working directory.
+## System Platform Directory
+Create `arcade` base directory, all the apps and routes will be in this base working directory.
 ```
 mkdir /arcade
 ```

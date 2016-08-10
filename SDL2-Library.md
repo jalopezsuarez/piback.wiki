@@ -9,10 +9,6 @@ wget https://www.libsdl.org/release/SDL2-2.0.4.tar.gz
 tar zxvf SDL2-2.0.4.tar.gz
 cd /arcade/libsdl2/SDL2-2.0.4
 ```
-This is a specific branch optimized for RaspberryPi2+ made by RetroPi Team.
-```
-git clone https://github.com/RetroPie/SDL-mirror
-```
 #### Compile SDL2:
 ```
 ./configure --disable-video-opengl --without-x --disable-video-x11 --enable-sdl-dlopen --enable-video-opengles --host=arm-raspberry-linux-gnueabihf

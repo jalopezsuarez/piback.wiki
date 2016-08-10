@@ -9,8 +9,8 @@ sudo ldconfig
 ```
 #### Sources / Repositories
 ```
-mkdir /vemu/emulationstation
-cd /vemu/emulationstation
+mkdir /arcade/emulationstation
+cd /arcade/emulationstation
 ```
 ```
 git clone https://github.com/Aloshi/EmulationStation
@@ -58,8 +58,8 @@ For these reason you can use PiBack application, which block system until a game
 
 Script that runs on startup. Add the follow to the end of the file `/home/pi/.profile`:
 ```
-[ -n "${SSH_CONNECTION}" ] || /vemu/piback/piscan
-[ -n "${SSH_CONNECTION}" ] || nohup /vemu/piback/piback --ini /vemu/piback/piback.ini >/dev/null 2>&1 &
+[ -n "${SSH_CONNECTION}" ] || /arcade/piback/piscan
+[ -n "${SSH_CONNECTION}" ] || nohup /arcade/piback/piback --ini /arcade/piback/piback.ini >/dev/null 2>&1 &
 [ -n "${SSH_CONNECTION}" ] || emulationstation --no-exit > /dev/null 2>&1
 ```
 
@@ -120,7 +120,7 @@ All systems must be contained within the <systemList> tag.-->
    <system>
       <name>mame</name>
       <fullname>MAME</fullname>
-      <path>/vemu/roms/mame</path>
+      <path>/arcade/roms/mame</path>
       <extension>.zip .ZIP</extension>
       <command>advmame %BASENAME%</command>
       <platform>arcade</platform>
@@ -129,52 +129,52 @@ All systems must be contained within the <systemList> tag.-->
    <system>
       <name>snes</name>
       <fullname>Super Nintendo</fullname>
-      <path>/vemu/roms/snes</path>
+      <path>/arcade/roms/snes</path>
       <extension>.smc .sfc .fig .swc .SMC .SFC .FIG .SWC</extension>
-      <command>/vemu/pisnes/snes9x %ROM%</command>
+      <command>/arcade/pisnes/snes9x %ROM%</command>
       <platform>snes</platform>
       <theme>snes</theme>
    </system>
    <system>
       <name>nes</name>
       <fullname>Nintendo Entertainment System</fullname>
-      <path>/vemu/roms/nes</path>
+      <path>/arcade/roms/nes</path>
       <extension>.nes .NES</extension>
-      <command>/vemu/fceux/fceux %ROM%</command>
+      <command>/arcade/fceux/fceux %ROM%</command>
       <platform>nes</platform>
       <theme>nes</theme>
    </system>
    <system>
       <name>genesis</name>
       <fullname>Sega Mega Drive / Genesis</fullname>
-      <path>/vemu/roms/genesis</path>
+      <path>/arcade/roms/genesis</path>
       <extension>.smd .SMD .bin .BIN .gen .GEN .md .MD .zip .ZIP</extension>
-      <command>/vemu/picodrive/PicoDrive %ROM%</command>
+      <command>/arcade/picodrive/PicoDrive %ROM%</command>
       <platform>genesis,megadrive</platform>
       <theme>megadrive</theme>
    </system>
    <system>
       <name>sms</name>
       <fullname>Sega Master System / Mark III</fullname>
-      <path>/vemu/roms/sms</path>
+      <path>/arcade/roms/sms</path>
       <extension>.sms .SMS</extension>
-      <command>/vemu/picodrive/PicoDrive %ROM%</command>
+      <command>/arcade/picodrive/PicoDrive %ROM%</command>
       <platform>mastersystem</platform>
       <theme>mastersystem</theme>
    </system>
    <system>
       <name>cps</name>
       <fullname>Capcom CPS</fullname>
-      <path>/vemu/roms/cps</path>
+      <path>/arcade/roms/cps</path>
       <extension>.zip .ZIP</extension>
-      <command>/vemu/pifba/fba2x %ROM%</command>
+      <command>/arcade/pifba/fba2x %ROM%</command>
       <platform>arcade</platform>
       <theme>cps</theme>
    </system>
    <system>
       <name>ports</name>
       <fullname>Ports</fullname>
-      <path>/vemu/ports/systems</path>
+      <path>/arcade/ports/systems</path>
       <extension>.sh .SH</extension>
       <command>%ROM%</command>
       <platform>pc</platform>
@@ -183,9 +183,9 @@ All systems must be contained within the <systemList> tag.-->
    <system>
       <name>scummvm</name>
       <fullname>ScummVM</fullname>
-      <path>/vemu/scummvm/systems</path>
+      <path>/arcade/scummvm/systems</path>
       <extension>.scm .SCM</extension>
-      <command>/vemu/scummvm/scummvm --joystick -f -p/vemu/scummvm/systems/%BASENAME% %BASENAME%</command>
+      <command>/arcade/scummvm/scummvm --joystick -f -p/arcade/scummvm/systems/%BASENAME% %BASENAME%</command>
       <platform>pc</platform>
       <theme>scummvm</theme>
    </system>

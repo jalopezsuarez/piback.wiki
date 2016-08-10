@@ -26,7 +26,6 @@ sudo reboot
 #### Compile / Installation
 ```
 cd EmulationStation
-git checkout unstable
 # On the RPi 2, you may need to add '-DFREETYPE_INCLUDE_DIRS=/usr/include/freetype2/' before the period.
 # See issue #384 on GitHub for details.
 cmake -DCMAKE_CXX_COMPILER=g++-4.8 -DFREETYPE_INCLUDE_DIRS=/usr/include/freetype2/

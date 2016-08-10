@@ -203,16 +203,18 @@ Discovery started
 ```
 
 ```
-[bluetooth]# trust 8E:F0:26:50:9E:F3
-```
-
-```
 [bluetooth]# pair 8E:F0:26:50:9E:F3
 Attempting to pair with 8E:F0:26:50:9E:F3
 [CHG] Device 8E:F0:26:50:9E:F3 Connected: yes
 [CHG] Device 8E:F0:26:50:9E:F3 Paired: yes
 Pairing successful
 [CHG] Device 8E:F0:26:50:9E:F3 Connected: no
+```
+
+```
+[bluetooth]# trust 88:F7:CF:DE:9E:F4 
+[CHG] Device 88:F7:CF:DE:9E:F4 Trusted: yes
+Changing 88:F7:CF:DE:9E:F4 trust succeeded
 ```
 
 Finally exit the Bluetooth configuration tool and restart the Raspberry Pi.

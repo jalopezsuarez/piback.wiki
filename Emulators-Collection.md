@@ -12,8 +12,8 @@ apt-get install -y libsdl1.2-dev libsdl-image1.2 libsdl-image1.2-dev libsdl-mixe
 #### Sources / Repositories
 Proceed to create a application folder, download and install:
 ```
-sudo mkdir /vemu/advancemame
-cd /vemu/advancemame
+sudo mkdir /arcade/advancemame
+cd /arcade/advancemame
 sudo wget http://sheasilverman.com/rpi/raspbian/pi3/advancemame_1.4-1_armhf_pi3.deb
 ```
 ```
@@ -47,7 +47,7 @@ misc_smp yes
 ui_translucency 1
 ```
 ```
-dir_rom /home/pi/.advance/rom:/usr/local/share/advance/rom:/vemu/roms/mame
+dir_rom /home/pi/.advance/rom:/usr/local/share/advance/rom:/arcade/roms/mame
 ```
 
 ##### Improve Save/Load State from Remote Controller
@@ -74,7 +74,7 @@ device_video_clock 5 – 50 / 15.75 / 50
 
 #### Data Files Location
 ```
-mkdir /vemu/roms/mame
+mkdir /arcade/roms/mame
 ```
 #### Setup Controlles
 
@@ -162,8 +162,8 @@ git clone https://github.com/barrybarryk/pifba
 ```
 And when it's all good was a bit fba2x pretty:
 ```
-cd /vemu/pifba
-mkdir /vemu/pifba/.obj
+cd /arcade/pifba
+mkdir /arcade/pifba/.obj
 ```
 ```
 make -f Makefile.PiCPS3 -j4
@@ -301,12 +301,12 @@ PiSNES released - Super Nintendo Emulator port based on SNES9X 1.39
 wget http://sourceforge.net/projects/pisnes/?source=typ_redirect
 ```
 ```
-mkdir /vemu/pisnes
+mkdir /arcade/pisnes
 ```
 #### Configure / Installation
 
 ```
-root@raspberrypi:/vemu/pisnes# vi snes9x.cfg
+root@raspberrypi:/arcade/pisnes# vi snes9x.cfg
 ```
 ##### Controlles configuration SFC 8Bitdo Controller
 ```
@@ -354,7 +354,7 @@ DOWN_2=99
 ```
 #### Data Files Location
 ```
-mkdir /vemu/roms/snes
+mkdir /arcade/roms/snes
 ```
 #### Launch Application (Notes and Comments)
 
@@ -404,8 +404,8 @@ Make an appropriately named folder (I called mine dgenroms) and put any ROMS you
 
 #### Data Files Location
 ```
-mkdir /vemu/roms/genesis
-mkdir /vemu/roms/sms
+mkdir /arcade/roms/genesis
+mkdir /arcade/roms/sms
 ```
 
 #### Controller Setup (8Bitdo SFC30 SNES)

@@ -9,8 +9,8 @@ git clone https://github.com/rheit/zdoom.git
 ```
 #### Sources / Repositories
 ```
-mkdir /vemu/zdoom
-cd /vemu/zdoom
+mkdir /arcade/zdoom
+cd /arcade/zdoom
 ```
 #### Compile / Installation
 ```
@@ -21,11 +21,11 @@ make -j4
 #### Startup Script
 ```
 #!/bin/bash
-/vemu/zdoom/zdoom -iwad /vemu/ports/doom/doom.wad
+/arcade/zdoom/zdoom -iwad /arcade/ports/doom/doom.wad
 ```
 ```
 #!/bin/bash
-/vemu/zdoom/zdoom -iwad /vemu/ports/doom2/doom2.wad
+/arcade/zdoom/zdoom -iwad /arcade/ports/doom2/doom2.wad
 ```
 #### Launch Application
 ```
@@ -41,8 +41,8 @@ apt-get install libtxc-dxtn-s2tc-bin libtxc-dxtn-s2tc-dev
 ```
 #### Sources / Repositories
 ```
-mkdir /vemu/quake1
-cd /vemu/quake1
+mkdir /arcade/quake1
+cd /arcade/quake1
 ```
 ```
 wget https://github.com/autonomous1/darkplacesrpi/archive/dprpi_v1.1.zip
@@ -70,8 +70,8 @@ apt-get install libsdl1.2-dev libvorbis-dev libogg-dev zlib1g-dev libjpeg8-dev
 ```
 #### Sources / Repositories
 ```
-mkdir /vemu/quake2
-cd /vemu/quake2
+mkdir /arcade/quake2
+cd /arcade/quake2
 ```
 ```
 wget http://sheasilverman.com/rpi/raspbian/quake2Bin.zip
@@ -86,7 +86,7 @@ aa
 #### Launch Application
 aa
 ```
-/vemu/quake2/quake2Bin/quake2Bin
+/arcade/quake2/quake2Bin/quake2Bin
 ```
 ## Quake 3
 #### Dependences Libraries
@@ -98,8 +98,8 @@ apt-get install git gcc build-essential libsdl1.2-dev
 ```
 #### Sources / Repositories
 ```
-mkdir /vemu/quake3
-cd /vemu/quake3
+mkdir /arcade/quake3
+cd /arcade/quake3
 ```
 Obtain the source code with this little command:
 ```
@@ -161,13 +161,13 @@ sudo apt-get install mesa-utils libgl1-mesa-dri libgl1-mesa-swx11
 
 ```
 https://m.reddit.com/r/RetroPie/comments/3fi5mj/ps3_controller_and_scummvm/
-mkdir /vemu/scummvm
+mkdir /arcade/scummvm
 ```
 
 ```
 wget https://www.scummvm.org/frs/scummvm/1.8.1/scummvm-1.8.1.zip
 unzip scummvm-1.8.1.zip
-root@raspberrypi:/vemu/scummvm/scummvm-1.8.1/backends/events/sdl# 
+root@raspberrypi:/arcade/scummvm/scummvm-1.8.1/backends/events/sdl# 
 vi sdl-events.cpp
 ```
 
@@ -206,7 +206,7 @@ To remap, you need to amend lines 45 to 50 in the file /backends/events/sdl/sdl-
 ```
 
 ```
-cat /vemu/scummvm/scummvm.sh
+cat /arcade/scummvm/scummvm.sh
 #!/bin/bash export SDL_MOUSE_RELATIVE=0 scummvm
 ```
 
@@ -222,12 +222,12 @@ Easiest way to do this is to edit `~/.scummvmrc` (you have to have run ScummVM a
 
 #### Data Files Location
 ```
-mkdir /vemu/roms/scummvm
+mkdir /arcade/roms/scummvm
 ```
 #### Launch Application
 ```
-cd /vemu/scummvm
-/vemu/scumm/scummvm --fullscreen --joystick 
+cd /arcade/scummvm
+/arcade/scumm/scummvm --fullscreen --joystick 
 ```
 
 ## Descent 1/2
@@ -253,22 +253,22 @@ wget http://www.dxx-rebirth.com/download/dxx/res/d2xr-sc55-music.dxa
 #### Compile / Installation
 ```
 git clone https://github.com/dxx-rebirth/dxx-rebirth
-cd /vemu/dxx-rebirth
+cd /arcade/dxx-rebirth
 scons raspberrypi=1
 ```
 
 #### Launch Application
 Descent can't navigate the menus using the sticks or d-pad, which I find a bit strange. To fix it we build an application PiKeys witch simulate the keyboard using joystick. Disable all keyboards interaction keys from menu. Use PiKeys from PiBack to simulate keyboard using joystick (js0).
 ```
-/vemu/piback/pikeys
+/arcade/piback/pikeys
 ```
 
 Create a launch script to launch
 
 #### Data Files Location
 ```
-/vemu/ports/descent1
-/vemu/ports/descent2
+/arcade/ports/descent1
+/arcade/ports/descent2
 ```
 
 In order to play this game you need original game data.

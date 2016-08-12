@@ -141,6 +141,23 @@ input_map[p2_button9]
 input_map[p2_button10]
 ```
 
+### Trackball Controllers (others)
+
+Some games have different controls from the digital joystick: sliders, pallets, trackball. By default they are emulated by the joystick.
+
+With AdvanceMAME and USB joystick Lioncast Fighting Stick you can not emulate well the dial-type controls, paddle and trackball (eg. In Arkanoid games, Out Run and Lemmings, respectively). When the joystick is recognized as the emulator stick, the input is not usable because it produces a hopping movement and not fluid, rather if it is recognized as a hat is working properly. To see how the joystick is recognized using the tool advj MAME, to switch from one configuration you must reprogram the joypad (see specific paragraph).
+
+```
+input_map[p1_dial_left] keyboard[0,right] or joystick_digital[0,1,0,0]
+input_map[p1_dial_right] keyboard[0,left] or joystick_digital[0,1,0,1]
+input_map[p1_paddle_left] keyboard[0,right] or joystick_digital[0,1,0,0]
+input_map[p1_paddle_right] keyboard[0,left] or joystick_digital[0,1,0,1]
+input_map[p1_trackball_left] keyboard[0,right] or joystick_digital[0,1,0,0]
+input_map[p1_trackball_right] keyboard[0,left] or joystick_digital[0,1,0,1]
+input_map[p1_trackball_up] keyboard[0,down] or joystick_digital[0,1,1,0]
+input_map[p1_trackball_down] keyboard[0,up] or joystick_digital[0,1,1,1]
+```
+
 ## Capcom Play System I/II/III
 
 This emulator Final Burn Alpha adapted to compile and run in Raspberry Pi2/Pi3 works with ROMS Mame 0.130 (ROMSET).

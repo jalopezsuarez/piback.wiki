@@ -141,7 +141,7 @@ input_map[p2_button9]
 input_map[p2_button10]
 ```
 
-### Trackball Controllers (others)
+#### Trackball Controllers (others)
 
 Some games have different controls from the digital joystick: sliders, pallets, trackball. By default they are emulated by the joystick.
 

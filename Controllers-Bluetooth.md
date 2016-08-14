@@ -150,93 +150,94 @@ SUBSYSTEM=="input", ATTRS{name}=="8Bitdo Joy", MODE="0666", ENV{ID_INPUT_JOYSTIC
 SUBSYSTEM=="input", ATTRS{name}=="8Bitdo Zero GamePad", MODE="0666", ENV{ID_INPUT_JOYSTICK}="1"
 ```
 
-#### Bluetooth Pairing/Connection
+#### Bluetooth Pairing/Connection Service
 
-Set your Bluetooth controller to pair in "joystick/joypad/gamepad" mode. Next we start the Bluetooth configuration tool and set the dongle so it can be seen by the controller.
-
-```
-sudo bluetoothctl
-```
+Enabling bluetooth. Check that the bluetooth service is active:
 
 ```
-pi@raspberrypi:~ $ sudo bluetoothctl
-[NEW] Controller B8:27:EB:C4:E8:9A raspberrypi [default]
-[NEW] Device 8E:F0:26:50:9E:F3 8Bitdo NES30 GamePad Joystick
+systemctl status bluetooth
 ```
 
 ```
-[bluetooth]# select B8:27:EB:C4:E8:9A
-Controller B8:27:EB:C4:E8:9A raspberrypi [default]
+ bluetooth.service - Bluetooth service
+   Loaded: loaded (/usr/lib/systemd/system/bluetooth.service; enabled; vendor preset: enabled)
+   Active: active (running) since Tue 2015-04-07 19:37:50 UTC; 1s ago
+ Main PID: 489 (bluetoothd)
+   Status: "Running"
+   CGroup: /system.slice/bluetooth.service
+           └─489 /usr/lib/bluetooth/bluetoothd
 ```
+                      
+If you get this message:
 
 ```
-[bluetooth]# power on
-Changing power on succeeded
+bluetooth.service - Bluetooth service
+   Loaded: loaded (/usr/lib/systemd/system/bluetooth.service; enabled; vendor preset: enabled)
+   Active: inactive (dead)
+Condition: start condition failed at Tue 2015-04-07 19:35:48 UTC; 1min 59s ago
+           ConditionPathExists=/storage/.cache/services/bluez.conf was not met
 ```
 
-```
-[bluetooth]# pairable on
-Changing discoverable on succeeded
-[CHG] Controller B8:27:EB:C4:E8:9A Discoverable: yes
-```
+Try to manually enable and start bluetooth service:
 
 ```
-[bluetooth]# discoverable on
-Changing discoverable on succeeded
-[CHG] Controller B8:27:EB:C4:E8:9A Discoverable: yes
+systemctl enable bluetooth
+systemctl start bluetooth
 ```
 
+Check again if the service is active. (with the commands from above) If bluetooth is still inactive you have to create the config file, and restart the service:
+
 ```
-[bluetooth]# agent on
-Changing discoverable on succeeded
-[CHG] Controller B8:27:EB:C4:E8:9A Discoverable: yes
+touch /storage/.cache/services/bluez.conf
+systemctl start bluetooth
 ```
+
+#### Bluetooth Pairing/Connection Setup
+
+Launch `bluetoothctl`
+
+A bluetooth prompt will appear. Type the following:
+
+```
+agent on
+default-agent
+power on
+discoverable on
+pairable on
+scan on
+```
+
+Power on your 8Bitdo Controller in Mode (START+R). You will see output in your terminal similar to this:
+
 
 ```
 [bluetooth]# scan on
 Discovery started
-[CHG] Controller B8:27:EB:C4:E8:9A Discovering: yes
-[CHG] Device 8E:F0:26:50:9E:F3 LegacyPairing: yes
-[CHG] Device 8E:F0:26:50:9E:F3 RSSI: -42
-[CHG] Device 8E:F0:26:50:9E:F3 Class: 0x002504
-[CHG] Device 8E:F0:26:50:9E:F3 Icon: input-gaming
+[CHG] Controller B8:27:EB:48:30:22 Discovering: yes
+[NEW] Device 88:F7:20:69:9E:F4 8Bitdo NES30 Pro
 ```
 
-```
-[bluetooth]# pair 8E:F0:26:50:9E:F3
-Attempting to pair with 8E:F0:26:50:9E:F3
-[CHG] Device 8E:F0:26:50:9E:F3 Connected: yes
-[CHG] Device 8E:F0:26:50:9E:F3 Paired: yes
-Pairing successful
-[CHG] Device 8E:F0:26:50:9E:F3 Connected: no
-```
+To authorize the 8Bitdo controller copy the device address (e.g. 88:F7:20:69:9E:F4) and type the following:
 
 ```
-[bluetooth]# trust 88:F7:CF:DE:9E:F4 
-[CHG] Device 88:F7:CF:DE:9E:F4 Trusted: yes
-Changing 88:F7:CF:DE:9E:F4 trust succeeded
+pair <device_addr>
+trust <device_addr>
+connect <device_addr>
 ```
 
-Finally exit the Bluetooth configuration tool and restart the Raspberry Pi.
+##### Common Bluetooth Pairing Issues
 
-
+* Make sure the battery on the controller is decently charged.
+* If the controller had been previously paired with another device, you might need to press the reset button: Hold down the Select button for 7 seconds to reset the Bluetooth pairings for the controller. (The instructions don't tell you to do this, but my Update button was grayed out until I did this step.). Re-pair using `Start+R`.
+* If the controller is not reconnecting after a reboot/shutdown it usually means the pairing didn’t stick. Try to manually pair the controller with the following command:
 
 #### Controller Mapping Buttons
 
-Mapping buttons
+8Bitdo NES30 Mapping buttons
 
 [[https://raw.githubusercontent.com/jalopezsuarez/piback/master/nes.png|alt=octocat]]
 
-## SNES 8Bitdo GamePad Bluetooth
-
-#### Joystick Mode
-
-» Once the controller is fully configured and paired with our Raspberry Pi3. We need to be aware to boot first the Raspberry Pi3 before turn on the controller in joystick mode.
-
-#### Bluetooth Pairing/Connection
-
-#### Controller Mapping Buttons
-
-Mapping buttons
+8Bitdo SNES30 Mapping buttons
 
 [[https://raw.githubusercontent.com/jalopezsuarez/piback/master/snes.png|alt=octocat]]
+

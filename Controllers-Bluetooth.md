@@ -169,7 +169,7 @@ trust <device_addr>
 connect <device_addr>
 ```
 
-##### Common Bluetooth Pairing Issues
+#### Common Bluetooth Pairing Issues
 
 * Make sure the battery on the controller is decently charged.
 * If the controller had been previously paired with another device, you might need to press the reset button: Hold down the Select button for 7 seconds to reset the Bluetooth pairings for the controller. (The instructions don't tell you to do this, but my Update button was grayed out until I did this step.). Re-pair using `Start+R`.

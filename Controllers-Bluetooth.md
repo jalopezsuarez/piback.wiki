@@ -107,6 +107,8 @@ Mapping buttons
 
 » Once the controller is fully configured and paired with our Raspberry Pi3. We need to be aware to boot first the Raspberry Pi3 before turn on the controller in "joystick/joypad/gamepad" mode.
 
+» IMPORTANT (previous paired controllers) If the controller had been previously paired with another device, you might need to press the reset button: Hold down the Select button for 7 seconds to reset the Bluetooth pairings for the controller. (The instructions don't tell you to do this, but my Update button was grayed out until I did this step.). Re-pair using `Start+R`.
+
 #### System Mapping Setup
 This mapping is necessary for some applications to detect the controller. Not for all applications, but SDL Library applications like EmulationStation need this file to link with the remote controller automatically. 
 
@@ -240,4 +242,3 @@ connect <device_addr>
 8Bitdo SNES30 Mapping buttons
 
 [[https://raw.githubusercontent.com/jalopezsuarez/piback/master/snes.png|alt=octocat]]
-

@@ -156,6 +156,12 @@ Set samba password for the default pi user (usually use default pi password on s
 sudo smbpasswd -a pi
 ```
 
+Enable permissions to folder:
+
+```
+pi@terminal:/arcade $ sudo chown pi:pi -R roms
+```
+
 ### Other Setups
 #### ExtFat support
 ```
